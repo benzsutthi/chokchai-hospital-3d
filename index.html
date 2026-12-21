@@ -726,7 +726,7 @@
       mb.plane(-145, -0.09, -45, 130, 180, '#bfa685', 0.14);
       mb.plane(-180, -0.08, 65, 110, 140, '#a69672', 0.08);
       // Cleared tan expansion field East of main boulevard (Food court + parking plaza to 7-story staff residence, matching 3.jpg)
-      mb.plane(109, -0.06, -4, 86, 224, '#cfb58e');
+      mb.plane(109, -0.06, -8, 86, 232, '#cfb58e');
       // Graded tan-earth yard & pad for 7-story IPD building (North-East of OPD-ER)
       mb.plane(25, -0.04, -44, 42, 60, '#cfb58e');
       // Hospital compound grassy pad
@@ -823,13 +823,12 @@
       // Concrete curb borders on median
       mb.box(blvdX, 0.16, 73, 2.8, 0.18, 74.4, '#cbd5e1');
       mb.box(blvdX, 0.16, -33.5, 2.8, 0.18, 93.4, '#cbd5e1');
-      // Weathered dark-asphalt transition junction at North end of boulevard turning RIGHT (East) into Staff Dormitory (IMG_7369–7370!)
-      mb.box(blvdX + 1.0, 0.02, -91.5, 22.0, 0.11, 18.0, '#726d68'); // Dark asphalt transition apron at end of concrete
-      mb.box(96.0, 0.02, -74.5, 62.0, 0.10, 15.0, '#6e6a65');        // Eastbound dark-asphalt access road across dry grass field
-      mb.box(122.0, 0.02, -69.5, 52.0, 0.11, 26.0, '#6b6762');       // Wide dark-asphalt parking apron South of Staff Dormitory
-      // Golden-tan wild grass verges framing both sides of the dormitory access road (IMG_7369 & IMG_7370!)
-      mb.box(85.0, 0.015, -86.5, 36.0, 0.07, 8.5, '#b6a06e');
-      mb.box(85.0, 0.015, -61.5, 34.0, 0.07, 10.5, '#a89462');
+      // Weathered dark-asphalt road seamlessly extending from North end of concrete boulevard (z=-84.0) straight East into Staff Dormitory (IMG_7369–7370!)
+      mb.box(97.125, 0.02, -91.5, 101.75, 0.11, 15.0, '#6e6a65');    // Flush L-turn & straight Eastbound road (x=46.25..148, z=-99.0..-84.0)
+      mb.box(126.0,  0.02, -80.5, 44.0,   0.11,  7.0, '#6b6762');    // Seamless South widening of dormitory front parking apron (z=-84.0..-77.0)
+      // Golden-tan wild grass verges framing both sides of the dormitory access road (clear of road edges, zero z-fighting!)
+      mb.plane(85.0, 0.04, -103.5, 36.0, 8.2, '#b6a06e');
+      mb.plane(85.0, 0.04, -79.2,  34.0, 8.6, '#a89462');
       // Subtle concrete slab joints & dashed lane lines
       for (let z = -78; z <= 108; z += 10) {
         if (Math.abs(z - 26) < 12) continue;
@@ -2464,7 +2463,7 @@
 
       // --- 3.12C NEW 7-STORY STAFF DORMITORY (อาคารพักเจ้าหน้าที่ 7 ชั้น — IMG_7369–IMG_7371!) ---
       {
-        const sx = 122, sz = -90, sW = 30.0, sD = 14.0, sH = 22.8;
+        const sx = 122, sz = -106.5, sW = 30.0, sD = 14.0, sH = 22.8;
         const C_SKY = '#a7c7df', C_SKY_LT = '#c2dcf0', C_BLUE = '#0b74cc', C_BLUE_DK = '#074e8a', C_PLINTH = '#4a5a6a';
         // Low raised concrete perimeter plinth & earth shoulder around dormitory
         mb.box(sx, 0.08, sz, sW + 3.2, 0.14, sD + 2.8, '#d4d0c7');
@@ -2540,11 +2539,11 @@
 
         // 2 Large Blue Wheeled Municipal Dumpsters + Solar Street-Light Pole at SE edge of Dormitory Asphalt Apron (IMG_7370/7371 right!)
         for (const dx of [144.8, 146.4]) {
-          mb.box(dx, 0.16, -61.8, 1.25, 1.15, 0.95, '#1d4ed8', 0, 0.35);
-          mb.box(dx, 1.31, -61.8, 1.32, 0.16, 1.02, '#1e3a8a', 0, 0.3);
+          mb.box(dx, 0.16, -78.3, 1.25, 1.15, 0.95, '#1d4ed8', 0, 0.35);
+          mb.box(dx, 1.31, -78.3, 1.32, 0.16, 1.02, '#1e3a8a', 0, 0.3);
         }
-        mb.cylinder(145.6, 0.12, -59.6, 0.07, 0.10, 6.6, 6, '#94a3b8', 0.4);
-        mb.box(145.6, 6.72, -60.1, 0.65, 0.10, 1.15, '#1e293b', 0, 0.55); // Solar panel light head
+        mb.cylinder(145.6, 0.12, -76.5, 0.07, 0.10, 6.6, 6, '#94a3b8', 0.4);
+        mb.box(145.6, 6.72, -77.0, 0.65, 0.10, 1.15, '#1e293b', 0, 0.55); // Solar panel light head
 
         // --- 3.12D IPD EAST ROADSIDE DETAILS ON APPROACH TO DORMITORY (IMG_7368 & IMG_7369!) ---
         // 3 Red-and-white portable "ห้ามจอด / NO PARKING" metal barrier frames + 2 orange traffic cones in front of IPD entrance
@@ -2822,19 +2821,19 @@
       }
       // Parked vehicles & motorcycles along the 7-story Staff Dormitory South asphalt apron (IMG_7370 & IMG_7371!)
       for (const [cx, cz, rot, col] of [
-        [111.0, -78.2, 0.08, '#334155'], // Dark charcoal hatchback on far left
-        [114.6, -78.2, 0.06, '#f8fafc'], // White SUV
-        [118.2, -78.2, 0.04, '#f1f5f9'], // White sedan
-        [121.8, -78.2, 0.05, '#f8fafc'], // White sedan
-        [133.2, -78.2, 0.06, '#f8fafc'], // White hatchback East of bikes
-        [136.6, -78.2, 0.04, '#e2e8f0'], // Silver-white sedan
-        [137.4, -63.2, -Math.PI/2 + 0.06, '#f1f5f9'], // White pickup across SE asphalt lot
-        [141.6, -62.6, 0.08, '#f8fafc']  // White sedan beside blue dumpsters
+        [111.0, -94.7, 0.08, '#334155'], // Dark charcoal hatchback on far left
+        [114.6, -94.7, 0.06, '#f8fafc'], // White SUV
+        [118.2, -94.7, 0.04, '#f1f5f9'], // White sedan
+        [121.8, -94.7, 0.05, '#f8fafc'], // White sedan
+        [133.2, -94.7, 0.06, '#f8fafc'], // White hatchback East of bikes
+        [136.6, -94.7, 0.04, '#e2e8f0'], // Silver-white sedan
+        [137.4, -79.7, -Math.PI/2 + 0.06, '#f1f5f9'], // White pickup across SE asphalt lot
+        [141.6, -79.1, 0.08, '#f8fafc']  // White sedan beside blue dumpsters
       ]) {
         addCar(cx, cz, rot, col);
       }
       for (let mx = 125.0; mx <= 130.0; mx += 1.25) {
-        addMoto(mx, -78.5, 0.12);
+        addMoto(mx, -95.0, 0.12);
       }
       // IPD NE roadside parked motorcycles & dark pickup truck along boulevard West curb (IMG_7368 right!)
       for (let mz = -52.5; mz >= -62.0; mz -= 1.45) {
@@ -3014,11 +3013,11 @@
       },
       {
         id: 6, num: 6, label: 'อาคารพักเจ้าหน้าที่ (7 ชั้น)',
-        pos: [122, 26.2, -90],
+        pos: [122, 26.2, -106.5],
         title: 'อาคารพักเจ้าหน้าที่ 7 ชั้น & ทางเข้าลานจอดหอพัก',
         desc: 'ทางแยกแอสฟัลต์เลี้ยวขวาจากปลายถนนคอนกรีตหลักสู่หอพักเจ้าหน้าที่ 7 ชั้น สีฟ้าอ่อน–ครีบน้ำเงินเฉียง 4 แนว พร้อมช่องหน้าต่างแนวตั้งฝั่งตะวันตก ลานจอดรถแอสฟัลต์กว้างด้านหน้าและถังขยะสีน้ำเงิน',
         tags: ['หอพัก 7 ชั้น', 'ทางเข้าหอพัก', 'ครีบน้ำเงินเฉียง'],
-        view: { target: [120, 9.0, -82], yaw: -0.78, pitch: 0.14, dist: 56 }
+        view: { target: [120, 9.0, -98.5], yaw: -0.78, pitch: 0.14, dist: 56 }
       },
       {
         id: 7, num: 7, label: 'ศูนย์อาหารรวมใจโชคชัย',
