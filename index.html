@@ -741,35 +741,83 @@
       // Teal-green water surface (glossy mat = 0.92 for subtle sky reflection!)
       mb.plane(-95, 0.28, 70, 23, 52, '#4d9082', -0.15, 0.92);
 
-      // --- 3.3 HIGHWAY 24 (SOUTH) — ถนนสีคิ้ว-อุบลราชธานี / โชคชัย-เดชอุดม ---
+      // --- 3.3 HIGHWAY 24 (SOUTH) — ถนนสีคิ้ว-อุบลราชธานี + สะพานยกระดับ ทล.24 (IMG_7360, IMG_7372–7374!) ---
       const hwZ = 128;
-      // Highway roadbed shoulder
-      mb.plane(10, 0.01, hwZ, 560, 32, '#9a968c');
-      // Westbound (North) 2-lane dark asphalt carriageway
-      mb.plane(10, 0.05, hwZ - 7.5, 560, 10.5, '#4c5259');
-      // Eastbound (South) 2-lane dark asphalt carriageway
-      mb.plane(10, 0.05, hwZ + 7.5, 560, 10.5, '#4c5259');
-      // Grass center median of Highway 24
-      mb.box(10, 0.03, hwZ, 560, 0.22, 4.2, '#7d9b5c');
-      // Dashed lane dividers & white edge lines on Highway 24
-      mb.plane(10, 0.08, hwZ - 12.2, 560, 0.3, '#e2e8f0');
-      mb.plane(10, 0.08, hwZ - 2.8,  560, 0.3, '#f59e0b');
-      mb.plane(10, 0.08, hwZ + 2.8,  560, 0.3, '#f59e0b');
-      mb.plane(10, 0.08, hwZ + 12.2, 560, 0.3, '#e2e8f0');
+      // Highway roadbed shoulder & frontage road
+      mb.plane(10, 0.01, hwZ, 560, 34, '#9a968c');
+      // North frontage / underpass asphalt carriageway (z = 114.5..124.5)
+      mb.plane(10, 0.05, hwZ - 8.5, 560, 10.5, '#4c5259');
+      // South carriageway
+      mb.plane(10, 0.05, hwZ + 8.5, 560, 10.5, '#4c5259');
+      // Ground center median under overpass
+      mb.box(10, 0.03, hwZ, 560, 0.22, 4.4, '#7d9b5c');
+      // Dashed lane dividers & white edge lines on ground frontage road
+      mb.plane(10, 0.08, hwZ - 13.2, 560, 0.3, '#e2e8f0');
+      mb.plane(10, 0.08, hwZ - 3.6,  560, 0.3, '#f59e0b');
+      mb.plane(10, 0.08, hwZ + 3.6,  560, 0.3, '#f59e0b');
+      mb.plane(10, 0.08, hwZ + 13.2, 560, 0.3, '#e2e8f0');
       for (let x = -230; x <= 250; x += 14) {
-        mb.plane(x, 0.08, hwZ - 7.5, 6.0, 0.26, '#e2e8f0');
-        mb.plane(x, 0.08, hwZ + 7.5, 6.0, 0.26, '#e2e8f0');
+        mb.plane(x, 0.08, hwZ - 8.5, 6.0, 0.26, '#e2e8f0');
+        mb.plane(x, 0.08, hwZ + 8.5, 6.0, 0.26, '#e2e8f0');
+      }
+      // Elevated Concrete Overpass Viaduct spanning Highway 24 across the hospital entrance (IMG_7374 & IMG_7360!)
+      {
+        const ovZ = 131.0, ovW = 14.4, deckY = 4.65, deckH = 0.85, topY = deckY + deckH;
+        const ovX0 = -150, ovX1 = 190, ovLen = ovX1 - ovX0, ovCX = (ovX0 + ovX1) * 0.5;
+        // Concrete box-girder bridge deck + asphalt top wearing course
+        mb.box(ovCX, deckY, ovZ, ovLen, deckH, ovW, '#b8b6b0', 0, 0.15, true);
+        mb.plane(ovCX, topY + 0.02, ovZ, ovLen - 0.2, ovW - 1.4, '#474e56');
+        // Solid concrete parapet walls along North & South bridge edges (with subtle drainage scuppers!)
+        mb.box(ovCX, topY, ovZ - ovW / 2 + 0.28, ovLen, 1.05, 0.56, '#c7c5be', 0, 0.12);
+        mb.box(ovCX, topY, ovZ + ovW / 2 - 0.28, ovLen, 1.05, 0.56, '#c7c5be', 0, 0.12);
+        // Center concrete divider barrier on overpass deck
+        mb.box(ovCX, topY, ovZ, ovLen, 0.78, 0.55, '#cbd5e1', 0, 0.15);
+        // Dashed lane dividers on overpass deck
+        for (let x = ovX0 + 8; x <= ovX1 - 8; x += 14) {
+          mb.plane(x, topY + 0.04, ovZ - 3.4, 5.5, 0.22, '#e2e8f0');
+          mb.plane(x, topY + 0.04, ovZ + 3.4, 5.5, 0.22, '#e2e8f0');
+        }
+        // Tapered concrete embankment ramps descending smoothly at West & East ends of the viaduct
+        for (const [ex, dir] of [[ovX0, -1], [ovX1, 1]]) {
+          for (let s = 0; s < 5; s++) {
+            const frac = 1 - (s + 0.5) / 5;
+            const sh = topY * frac;
+            mb.box(ex + dir * (s * 12 + 6), 0.04, ovZ, 12.2, sh, ovW - 0.6, '#b8b6b0');
+          }
+        }
+        // Concrete overpass piers & crossheads (wide clear underpass opening aligned with hospital boulevard x=48..66!)
+        for (const px of [-132, -104, -76, -48, -20, 8, 36, 47, 65, 92, 120, 148, 176]) {
+          // Crosshead cap beam under girder
+          mb.box(px, deckY - 0.72, ovZ, 2.2, 0.72, ovW - 1.2, '#adaaa2', 0, 0.12, true);
+          // Twin stout cylindrical/octagonal concrete columns
+          mb.cylinder(px, 0.04, ovZ - 4.4, 0.78, 0.84, deckY - 0.70, 8, '#a8a59d', 0.12);
+          mb.cylinder(px, 0.04, ovZ + 4.4, 0.78, 0.84, deckY - 0.70, 8, '#a8a59d', 0.12);
+        }
+        // Slender curved overpass street-light poles along deck center divider (IMG_7374!)
+        for (let lx = -120; lx <= 165; lx += 32) {
+          mb.cylinder(lx, topY + 0.75, ovZ, 0.06, 0.09, 5.8, 5, '#cbd5e1', 0.4);
+          mb.box(lx, topY + 6.50, ovZ, 0.12, 0.09, 2.2, '#94a3b8', 0, 0.4);
+        }
+        // Iconic blue circular keep-left sign + black-yellow chevron board mounted on East underpass pier (IMG_7374 left!)
+        mb.box(65, 0.06, ovZ - 4.4, 2.4, 0.24, 2.6, '#cbd5e1'); // pier island curb
+        mb.cylinder(65, 1.85, ovZ - 5.45, 0.36, 0.36, 0.10, 10, '#1d4ed8', 0.4);
+        mb.box(65, 1.05, ovZ - 5.45, 0.56, 0.68, 0.08, '#facc15', 0, 0.3);
+        mb.box(65, 1.22, ovZ - 5.48, 0.56, 0.14, 0.05, '#1e293b');
+        mb.box(65, 1.48, ovZ - 5.48, 0.56, 0.14, 0.05, '#1e293b');
+        // Small circular white/red "4.4 ม." clearance height sign on North bridge girder above entrance (IMG_7374!)
+        mb.box(58.5, deckY + 0.42, ovZ - ovW / 2 - 0.04, 0.82, 0.82, 0.06, '#dc2626', 0, 0.3);
+        mb.box(58.5, deckY + 0.50, ovZ - ovW / 2 - 0.08, 0.64, 0.64, 0.06, '#f8fafc', 0, 0.2);
       }
 
       // --- 3.4 MAIN CONCRETE DIVIDED BOULEVARD (NORTH-SOUTH AT x = +56) ---
       const blvdX = 56;
       // Concrete divided boulevard running from Highway 24 (z=116) up to forest edge (z=-108)
       mb.box(blvdX, 0.02, 4, 19.5, 0.14, 224, '#dad7ce');
-      // Center raised planted median (split around roundabout at z=26)
-      mb.box(blvdX, 0.16, 72, 2.4, 0.26, 70, '#789c5b');
+      // Center raised planted median (split around roundabout at z=26; extends cleanly to pylon plinth at z=112)
+      mb.box(blvdX, 0.16, 73, 2.4, 0.26, 74, '#789c5b');
       mb.box(blvdX, 0.16, -46, 2.4, 0.26, 118, '#789c5b');
       // Concrete curb borders on median
-      mb.box(blvdX, 0.16, 72, 2.8, 0.18, 70.4, '#cbd5e1');
+      mb.box(blvdX, 0.16, 73, 2.8, 0.18, 74.4, '#cbd5e1');
       mb.box(blvdX, 0.16, -46, 2.8, 0.18, 118.4, '#cbd5e1');
       // Subtle concrete slab joints & dashed lane lines
       for (let z = -102; z <= 108; z += 10) {
@@ -777,10 +825,21 @@
         mb.plane(blvdX - 5.2, 0.18, z, 0.2, 4.5, '#f8fafc');
         mb.plane(blvdX + 5.2, 0.18, z, 0.2, 4.5, '#f8fafc');
       }
+      // Crisp white straight lane arrows painted on concrete boulevard lanes (IMG_7372 foreground!)
+      for (const az of [52, 74, 96]) {
+        for (const ax of [blvdX + 3.2, blvdX + 7.2]) {
+          mb.plane(ax, 0.185, az, 0.26, 3.0, '#f8fafc');
+          mb.tri([ax, 0.188, az + 2.35], [ax - 0.62, 0.188, az + 1.15], [ax + 0.62, 0.188, az + 1.15], hexToRgb('#f8fafc'), 0.0);
+        }
+        for (const ax of [blvdX - 3.2, blvdX - 7.2]) {
+          mb.plane(ax, 0.185, az, 0.26, 3.0, '#f8fafc');
+          mb.tri([ax, 0.188, az - 2.35], [ax + 0.62, 0.188, az - 1.15], [ax - 0.62, 0.188, az - 1.15], hexToRgb('#f8fafc'), 0.0);
+        }
+      }
       // Crosswalk near entrance
       for (let cx = blvdX - 8.2; cx <= blvdX + 8.2; cx += 1.6) {
         if (Math.abs(cx - blvdX) < 1.8) continue;
-        mb.plane(cx, 0.19, 108, 0.75, 3.8, '#ffffff');
+        mb.plane(cx, 0.19, 106, 0.75, 3.8, '#ffffff');
       }
       // Red & white painted curbs at T-junction entrance
       for (let i = 0; i < 6; i++) {
@@ -2320,22 +2379,45 @@
         }
       }
 
-      // --- 3.12B MODERN FOOD COURT: ศูนย์อาหารรวมใจโชคชัย + ลานจอดรถด้านหน้า (3.jpg, 5.jpg, 6.jpg) ---
+      // --- 3.12B MODERN FOOD COURT: ศูนย์อาหารรวมใจโชคชัย + ลานหน้าโรงอาหารกว้างเปิดโล่ง (IMG_7372 & IMG_7373!) ---
       {
         const fx = 122, fz = 62, fW = 24.0, fL = 36.0;
-        const C_CHAR = '#3a4148', C_CHAR_ROOF = '#49525a', C_TERRA = '#d97c5c';
-        // Wide front parking lot between the main boulevard (x=66) and the food court (x=108)
-        mb.box(88.5, 0.02, fz, 35.0, 0.10, 38.0, '#b8b0a4'); // Paved/compacted parking plaza
-        mb.box(68.5, 0.03, fz, 8.5,  0.10, 9.5,  '#cbc7be'); // Boulevard entrance driveway
-        // Painted parking bay strips in front of food court (2 North-South rows at x=80 and x=97)
-        mb.plane(80, 0.13, fz, 5.6, 30.0, '#9e978c');
-        mb.plane(97, 0.13, fz, 5.6, 30.0, '#9e978c');
-        for (let pz = fz - 13.5; pz <= fz + 13.5; pz += 3.2) {
-          mb.plane(80, 0.14, pz, 5.0, 0.14, '#eceae4');
-          mb.plane(97, 0.14, pz, 5.0, 0.14, '#eceae4');
+        const C_CHAR = '#3a4148', C_CHAR_ROOF = '#49525a', C_TERRA = '#d9573b';
+        // Wide open weathered dark-asphalt / compacted-gravel apron stretching from boulevard (x=66) to Food Court (x=109) (IMG_7372/7373!)
+        mb.box(88.5, 0.015, 58.0, 45.0, 0.09, 64.0, '#787169'); // Weathered dark asphalt-gravel apron (no painted stalls!)
+        // Dry-grassy verge patches transitioning gently along the concrete boulevard edge (IMG_7372/7373 foreground!)
+        mb.box(67.8, 0.025, 42.0, 4.2, 0.08, 22.0, '#969464');
+        mb.box(67.8, 0.025, 74.0, 4.2, 0.08, 16.0, '#8d905d');
+        // Wide compacted gravel entry sweep from boulevard into the open apron
+        mb.box(69.5, 0.025, 58.5, 8.5, 0.085, 14.0, '#857d74');
+        // 5 thin wooden survey stakes with fluttering red ribbon flags across the open front lot (IMG_7372/7373!)
+        for (const [sx, sz] of [[72.5, 54.0], [75.8, 68.5], [82.5, 49.5], [86.0, 62.0], [92.5, 56.5]]) {
+          mb.cylinder(sx, 0.10, sz, 0.03, 0.03, 0.92, 4, '#78563a');
+          mb.box(sx + 0.24, 0.86, sz, 0.48, 0.12, 0.04, '#ef4444', -0.25);
         }
-        // Crisp concrete perimeter apron around food court building
-        mb.box(fx, 0.06, fz, fW + 4.5, 0.18, fL + 4.5, '#dcd9d1');
+        // Crisp concrete perimeter apron around food court building + red-and-white painted front curb (IMG_7373!)
+        mb.box(fx, 0.06, fz, fW + 4.8, 0.18, fL + 4.8, '#dcd9d1');
+        for (let i = 0; i < 16; i++) {
+          const cz = fz - 16.0 + i * 2.1;
+          mb.box(fx - 13.8, 0.14, cz, 0.34, 0.22, 2.0, i % 2 === 0 ? '#dc2626' : '#f8fafc');
+        }
+        // Low manicured green hedges & ornamental potted shrubs along the front concourse edge (IMG_7372/7373!)
+        for (const [hz, hl] of [[fz - 14.5, 5.2], [fz - 8.5, 3.8], [fz + 8.5, 3.8], [fz + 14.5, 5.2]]) {
+          mb.box(fx - 12.7, 0.24, hz, 0.85, 0.65, hl, '#4d7c3f');
+        }
+        for (const tz of [fz - 13.2, fz - 9.8, fz + 9.8, fz + 13.2]) {
+          mb.cylinder(fx - 12.6, 0.24, tz, 0.08, 0.11, 1.4, 5, '#7c5c43');
+          mb.icoSphere(fx - 12.6, 2.0, tz, 0.85, 0.78, 0.85, '#5a9145');
+        }
+        // Low white single-story utility / restroom annex extending North of the Food Court (IMG_7372 far-left!)
+        {
+          const ax = fx - 2.0, az = fz - 25.5;
+          mb.box(ax, 0.08, az, 12.6, 0.16, 10.6, '#d8d5ce');
+          mb.box(ax, 0.24, az, 11.4, 2.85, 9.6, '#f2ede3', 0, 0.12); // Cream-white plaster walls
+          mb.box(ax - 0.3, 3.09, az, 12.6, 0.22, 10.6, '#8f969e', 0, 0.32, true); // Flat overhanging gray roof
+          // Subtle recessed breeze-block ventilation louver grid on West front face
+          mb.box(ax - 5.72, 1.35, az + 1.8, 0.08, 1.45, 2.8, '#d4cdc0', 0, 0.15);
+        }
         // High central dark charcoal-gray metal dining hall
         mb.box(fx + 2.0, 0.24, fz, 16.5, 7.2, 26.0, C_CHAR, 0, 0.35);
         mb.hipRoof(fx + 2.0, 7.44, fz, 17.2, 1.35, 26.8, C_CHAR_ROOF, 0, 0.92, 0.38);
@@ -2344,23 +2426,30 @@
         mb.box(fx + 1.2, 0.24, fz + 14.2, 17.8, 3.6, 5.2, C_TERRA);
         mb.box(fx - 4.2, 0.24, fz - 12.2, 3.6,  3.6, 5.4, C_TERRA);
         mb.box(fx - 4.2, 0.24, fz + 12.2, 3.6,  3.6, 5.4, C_TERRA);
+        // South curved wing with orange columns & teal-tinted glass storefront (IMG_7373 right!)
+        mb.box(fx - 9.8, 0.24, fz + 14.5, 2.8, 3.4, 5.4, '#2d7d7a', 0, 0.85);
+        mb.box(fx - 11.2, 0.24, fz + 11.5, 0.65, 3.7, 0.65, C_TERRA);
+        mb.box(fx - 11.2, 0.24, fz + 17.2, 0.65, 3.7, 0.65, C_TERRA);
         // Dark windows on terracotta side wings (5.jpg & 3.jpg)
         addWindowRow(fx + 1.2, 1.35, fz + 16.82, 11.5, 1.35, 'x',  1, 2.2, '#22282d');
         addWindowRow(fx + 1.2, 1.35, fz - 16.82, 11.5, 1.35, 'x', -1, 2.2, '#22282d');
         // Wide shaded open dining concourse along West front + white square perimeter columns
-        for (const pz of [fz - 17.0, fz - 12.5, fz - 8.2, fz + 8.2, fz + 12.5, fz + 17.0]) {
-          mb.box(fx - 11.2, 0.24, pz, 0.45, 3.8, 0.45, '#f1f5f9');
+        for (const pz of [fz - 17.0, fz - 12.5, fz - 8.2, fz + 8.2]) {
+          mb.box(fx - 11.2, 0.24, pz, 0.48, 3.8, 0.48, '#f1f5f9');
         }
         for (const px of [fx - 6.0, fx, fx + 6.0, fx + 11.2]) {
-          mb.box(px, 0.24, fz - 17.0, 0.45, 3.8, 0.45, '#f1f5f9');
-          mb.box(px, 0.24, fz + 17.0, 0.45, 3.8, 0.45, '#f1f5f9');
+          mb.box(px, 0.24, fz - 17.0, 0.48, 3.8, 0.48, '#f1f5f9');
+          mb.box(px, 0.24, fz + 17.0, 0.48, 3.8, 0.48, '#f1f5f9');
         }
-        // Dark charcoal curved-eave wrap-around veranda roof (5.jpg & 3.jpg!)
+        // Dark charcoal curved-eave wrap-around veranda roof + crisp white trim strip (IMG_7372/7373!)
         mb.box(fx - 0.2, 3.85, fz, fW + 0.6, 0.45, fL + 0.6, C_CHAR_ROOF, 0, 0.38, true);
+        mb.box(fx - 12.52, 3.86, fz, 0.14, 0.24, fL + 0.6, '#f8fafc', 0, 0.2);
         mb.chamferBox(fx - 0.2, 4.30, fz, fW + 0.2, 1.15, fL + 0.2, [1.2, 1.2, 1.2, 1.2], C_CHAR, 0.35);
-        // Signature White Portal Frame standing proudly in front of West facade ("ศูนย์อาหารรวมใจโชคชัย" — 5.jpg!)
+        // Signature White Portal Frame standing proudly in front of West facade + Bold Vermilion Entrance Flanking Walls (IMG_7373!)
         mb.box(fx - 12.15, 0.24, fz, 1.3, 7.25, 17.2, '#f8fafc', 0, 0.15);
-        mb.box(fx - 12.25, 0.24, fz, 1.2, 3.65, 13.8, '#1e2429'); // Open shaded main entry portal
+        mb.box(fx - 12.22, 0.24, fz - 6.6, 1.25, 3.65, 3.2, C_TERRA, 0, 0.22); // Left (North) vermilion-orange entrance panel
+        mb.box(fx - 12.22, 0.24, fz + 6.6, 1.25, 3.65, 3.2, C_TERRA, 0, 0.22); // Right (South) vermilion-orange entrance panel
+        mb.box(fx - 12.25, 0.24, fz, 1.2, 3.65, 10.2, '#1e2429'); // Open shaded main entry portal
         mb.box(fx - 12.30, 3.85, fz, 1.1, 3.20, 15.8, '#2a3036', 0, 0.2); // Unobstructed dark sign panel
       }
 
@@ -2395,78 +2484,98 @@
         mb.box(sx + 1.0, sH + 3.4, sz - 2.0, 7.9, 0.24, 10.9, '#cbd5e1');
       }
 
-      // --- 3.13 MAIN HOSPITAL ENTRANCE PYLON SIGN & GUARDHOUSE (AT HIGHWAY 24 JUNCTION — 3.jpg!) ---
+      // --- 3.13 MAIN HOSPITAL ENTRANCE PYLON SIGN ON CENTER MEDIAN (AT HIGHWAY 24 OVERPASS — IMG_7374.jpeg!) ---
       {
-        const px = 43.2, pz = 111.5, pw = 3.4, pd = 0.78;
-        // Dark charcoal pedestal base + concrete curb pad (3.jpg!)
-        mb.box(px, 0.08, pz, pw + 0.65, 0.22, pd + 0.65, '#94a3b8');
-        mb.box(px, 0.30, pz, pw + 0.30, 0.45, pd + 0.28, '#1f2937', 0, 0.28);
-        // Main vertical pylon structural core (white base -> crimson arrow band -> teal accent -> white ER band)
-        mb.box(px, 0.75, pz, pw, 2.05, pd, '#eef2f5', 0, 0.22); // Lower white panel (0.75..2.80)
-        mb.box(px, 2.80, pz, pw, 1.80, pd, '#b91c1c', 0, 0.30); // Crimson-red arrow band (2.80..4.60)
-        mb.box(px, 4.60, pz, pw, 0.30, pd, '#0d9488', 0, 0.35); // Thin teal hospital accent strip (4.60..4.90)
-        mb.box(px, 4.90, pz, pw, 1.85, pd, '#f8fafc', 0, 0.25); // White ER/24h band (4.90..6.75)
-        // Iconic Diagonally Sloped Sky-Blue Crown Header (higher on right +X, sloping down to left -X — 3.jpg!)
+        const px = 56.0, pz = 110.2, pw = 3.0, pd = 0.88;
+        // Raised concrete median nose plinth + trimmed dark-green box hedge behind pylon (IMG_7374!)
+        mb.box(px + 0.35, 0.14, pz + 0.45, 4.6, 0.24, 3.6, '#94a3b8'); // Extended median island nose
+        mb.box(px, 0.36, pz, pw + 0.45, 0.44, pd + 0.42, '#475569', 0, 0.18); // Dark concrete base curb
+        mb.box(px, 0.40, pz - 10.6, 2.05, 0.92, 14.8, '#3d6935'); // Trimmed dark-green median hedge (clear of uplights — IMG_7374!)
+        // Two small black LED uplight spotlights on short posts in front of North face (IMG_7374!)
+        for (const ux of [px - 0.68, px + 0.68]) {
+          mb.cylinder(ux, 0.36, pz - 0.96, 0.03, 0.03, 0.85, 4, '#1e293b');
+          mb.box(ux, 1.18, pz - 0.96, 0.28, 0.12, 0.22, '#0f172a', 0, 0.4);
+        }
+        // Main vertical pylon structural core (light-gray pedestal -> crimson OUT/IN band -> steel-blue HA strip -> white ER band)
+        mb.box(px, 0.78, pz, pw, 2.02, pd, '#d4d9de', 0, 0.18); // Light-gray concrete pedestal (0.78..2.80)
+        mb.box(px, 2.80, pz, pw, 1.80, pd, '#9e2a2b', 0, 0.28); // Crimson-red arrow band (2.80..4.60)
+        mb.box(px, 4.60, pz, pw, 0.35, pd, '#467091', 0, 0.32); // Steel-blue "โรงพยาบาลมาตรฐาน HA" strip (4.60..4.95)
+        mb.box(px, 4.95, pz, pw, 1.80, pd, '#eef2f5', 0, 0.22); // White ER/24h band (4.95..6.75)
+        // Diagonally Sloped Sky-Blue Crown Header (higher on West -X to hold twin 3D crosses, sloping down toward East +X — IMG_7374!)
         {
           const xL = px - pw / 2, xR = px + pw / 2, zB = pz - pd / 2, zF = pz + pd / 2;
-          const y0 = 6.75, yL = 8.45, yR = 9.05;
-          const cBlue = hexToRgb('#0284c7'), cBlueTop = hexToRgb('#38bdf8'), cBlueSide = hexToRgb('#0369a1');
-          mb.quad([xL, y0, zF], [xR, y0, zF], [xR, yR, zF], [xL, yL, zF], cBlue, 0.40);     // Front (+Z)
-          mb.quad([xR, y0, zB], [xL, y0, zB], [xL, yL, zB], [xR, yR, zB], cBlue, 0.40);     // Back (-Z)
-          mb.quad([xR, y0, zF], [xR, y0, zB], [xR, yR, zB], [xR, yR, zF], cBlueSide, 0.35); // Right (+X)
-          mb.quad([xL, y0, zB], [xL, y0, zF], [xL, yL, zF], [xL, yL, zB], cBlueSide, 0.35); // Left (-X)
-          mb.quad([xL, yL, zB], [xL, yL, zF], [xR, yR, zF], [xR, yR, zB], cBlueTop, 0.45);  // Sloped top roof
+          const y0 = 6.75, yL = 9.05, yR = 8.45;
+          const cBlue = hexToRgb('#468ab4'), cBlueTop = hexToRgb('#67abd4'), cBlueSide = hexToRgb('#357196');
+          mb.quad([xL, y0, zF], [xR, y0, zF], [xR, yR, zF], [xL, yL, zF], cBlue, 0.38);     // South (+Z)
+          mb.quad([xR, y0, zB], [xL, y0, zB], [xL, yL, zB], [xR, yR, zB], cBlue, 0.38);     // North (-Z, IMG_7374!)
+          mb.quad([xR, y0, zF], [xR, y0, zB], [xR, yR, zB], [xR, yR, zF], cBlueSide, 0.32); // East (+X)
+          mb.quad([xL, y0, zB], [xL, y0, zF], [xL, yL, zF], [xL, yL, zB], cBlueSide, 0.32); // West (-X)
+          mb.quad([xL, yL, zB], [xL, yL, zF], [xR, yR, zF], [xR, yR, zB], cBlueTop, 0.42);  // Sloped top roof
         }
-        // Iconic 3D Protruding Circular Crimson "24 ชม." Badge on the right side of the ER band (3.jpg!)
+        // Iconic TWIN 3D Layered White Medical Crosses (+) rising proudly from the top-West crown (IMG_7374!)
         {
-          const bx = px + pw / 2 + 0.12, by = 5.82, rOut = 0.66, rIn = 0.58, segs = 16;
+          const addCross3D = (cx, cy, cz, span, thick, depth, hex) => {
+            mb.box(cx, cy - span / 2, cz, thick, span, depth, hex, 0, 0.25, true); // Vertical bar
+            mb.box(cx, cy - thick / 2, cz, span, thick, depth, hex, 0, 0.25, true); // Horizontal bar
+          };
+          addCross3D(px - 1.05, 9.25, pz - 0.28, 1.62, 0.50, 0.28, '#f8fafc'); // Primary North-side white 3D cross
+          addCross3D(px - 1.32, 9.02, pz + 0.24, 1.56, 0.48, 0.28, '#e2e8f0'); // Secondary stepped South-side white 3D cross
+        }
+        // Iconic 3D Protruding Circular Crimson "24 ชั่วโมง" Disc on East (+X) side of ER band (LEFT on IMG_7374, RIGHT on Hwy 24!)
+        {
+          const bx = px + pw / 2 + 0.14, by = 5.75, rOut = 0.66, rIn = 0.58, segs = 16;
           const zF = pz + pd / 2 + 0.08, zB = pz - pd / 2 - 0.08;
-          const rimCol = hexToRgb('#f8fafc'), redCol = hexToRgb('#991b1b');
+          const rimCol = hexToRgb('#f8fafc'), redCol = hexToRgb('#8f2123');
           for (let i = 0; i < segs; i++) {
             const a0 = (i / segs) * Math.PI * 2, a1 = ((i + 1) / segs) * Math.PI * 2;
             const x0 = bx + Math.cos(a0) * rOut, y0 = by + Math.sin(a0) * rOut;
             const x1 = bx + Math.cos(a1) * rOut, y1 = by + Math.sin(a1) * rOut;
-            mb.quad([x0, y0, zF], [x1, y1, zF], [x1, y1, zB], [x0, y0, zB], rimCol, 0.45);
-            mb.tri([bx, by, zF], [x0, y0, zF], [x1, y1, zF], redCol, 0.40);
-            mb.tri([bx, by, zB], [x1, y1, zB], [x0, y0, zB], redCol, 0.40);
+            mb.quad([x0, y0, zF], [x1, y1, zF], [x1, y1, zB], [x0, y0, zB], rimCol, 0.42);
+            mb.tri([bx, by, zF], [x0, y0, zF], [x1, y1, zF], redCol, 0.38);
+            mb.tri([bx, by, zB], [x1, y1, zB], [x0, y0, zB], redCol, 0.38);
           }
-          // Subtle inner highlight ring on front
           for (let i = 0; i < segs; i++) {
             const a0 = (i / segs) * Math.PI * 2, a1 = ((i + 1) / segs) * Math.PI * 2;
             const x0 = bx + Math.cos(a0) * rIn, y0 = by + Math.sin(a0) * rIn;
             const x1 = bx + Math.cos(a1) * rIn, y1 = by + Math.sin(a1) * rIn;
-            mb.tri([bx, by, zF + 0.015], [x0, y0, zF + 0.015], [x1, y1, zF + 0.015], hexToRgb('#b91c1c'), 0.45);
+            mb.tri([bx, by, zF + 0.015], [x0, y0, zF + 0.015], [x1, y1, zF + 0.015], hexToRgb('#9f2426'), 0.42);
+            mb.tri([bx, by, zB - 0.015], [x1, y1, zB - 0.015], [x0, y0, zB - 0.015], hexToRgb('#9f2426'), 0.42);
           }
         }
-        // Roadside Blue Circular Traffic Sign ("ตรงไปหรือเลี้ยวซ้าย") on white-and-black pole in front of pylon (3.jpg!)
+        // Red Octagonal "หยุด" (STOP) Traffic Sign + Adjacent Round Traffic Sign on median curb beside pylon (IMG_7374!)
         {
-          const sx = px + 3.2, sz = pz + 1.8;
-          mb.cylinder(sx, 0.10, sz, 0.06, 0.06, 0.70, 6, '#1e293b', 0.3);
-          mb.cylinder(sx, 0.80, sz, 0.055, 0.055, 2.35, 6, '#f8fafc', 0.35);
-          // Circular blue disc sign backing at y = 3.55
-          const cy = 3.55, r = 0.56, segs = 16;
-          const bCol = hexToRgb('#1d4ed8'), wCol = hexToRgb('#f8fafc');
+          // 1) Red octagonal STOP sign facing North (-Z) toward exiting cars
+          const sx = px + 2.05, sz = pz + 1.25, cy = 2.55, r = 0.48, segs = 8;
+          mb.cylinder(sx, 0.36, sz, 0.045, 0.045, 1.85, 6, '#f8fafc', 0.3);
+          const rCol = hexToRgb('#b91c1c'), wCol = hexToRgb('#f8fafc');
           for (let i = 0; i < segs; i++) {
-            const a0 = (i / segs) * Math.PI * 2, a1 = ((i + 1) / segs) * Math.PI * 2;
+            const a0 = (i / segs) * Math.PI * 2 + Math.PI / 8, a1 = ((i + 1) / segs) * Math.PI * 2 + Math.PI / 8;
             const x0 = sx + Math.cos(a0) * r, y0 = cy + Math.sin(a0) * r;
             const x1 = sx + Math.cos(a1) * r, y1 = cy + Math.sin(a1) * r;
-            mb.quad([x0, y0, sz + 0.06], [x1, y1, sz + 0.06], [x1, y1, sz - 0.06], [x0, y0, sz - 0.06], wCol, 0.4);
-            mb.tri([sx, cy, sz + 0.06], [x0, y0, sz + 0.06], [x1, y1, sz + 0.06], bCol, 0.4);
-            mb.tri([sx, cy, sz - 0.06], [x1, y1, sz - 0.06], [x0, y0, sz - 0.06], hexToRgb('#94a3b8'), 0.3);
+            mb.quad([x0, y0, sz + 0.04], [x1, y1, sz + 0.04], [x1, y1, sz - 0.04], [x0, y0, sz - 0.04], wCol, 0.35);
+            mb.tri([sx, cy, sz - 0.04], [x1, y1, sz - 0.04], [x0, y0, sz - 0.04], rCol, 0.38);
+            mb.tri([sx, cy, sz + 0.04], [x0, y0, sz + 0.04], [x1, y1, sz + 0.04], hexToRgb('#cbd5e1'), 0.3);
           }
-          // Crisp white straight + left-turn arrow inside the blue traffic sign (3.jpg!)
-          mb.box(sx + 0.04, cy - 0.30, sz + 0.075, 0.11, 0.56, 0.02, '#ffffff');
-          mb.box(sx - 0.14, cy + 0.02, sz + 0.075, 0.30, 0.10, 0.02, '#ffffff');
-          mb.cone(sx + 0.04, cy + 0.22, sz + 0.075, 0.13, 0.18, 4, '#ffffff', Math.PI / 4);
+          // 2) Adjacent white-backed vertical round traffic sign on white post just behind/West of STOP sign (IMG_7374!)
+          const rx = px + 1.38, rz = pz + 1.85, rcy = 2.48, rr = 0.42, rsegs = 12;
+          mb.cylinder(rx, 0.36, rz, 0.045, 0.045, 1.82, 6, '#f8fafc', 0.3);
+          const backCol = hexToRgb('#d8dde3'), frontCol = hexToRgb('#1d4ed8');
+          for (let i = 0; i < rsegs; i++) {
+            const a0 = (i / rsegs) * Math.PI * 2, a1 = ((i + 1) / rsegs) * Math.PI * 2;
+            const x0 = rx + Math.cos(a0) * rr, y0 = rcy + Math.sin(a0) * rr;
+            const x1 = rx + Math.cos(a1) * rr, y1 = rcy + Math.sin(a1) * rr;
+            mb.quad([x0, y0, rz + 0.035], [x1, y1, rz + 0.035], [x1, y1, rz - 0.035], [x0, y0, rz - 0.035], wCol, 0.35);
+            mb.tri([rx, rcy, rz - 0.035], [x1, y1, rz - 0.035], [x0, y0, rz - 0.035], backCol, 0.3);
+            mb.tri([rx, rcy, rz + 0.035], [x0, y0, rz + 0.035], [x1, y1, rz + 0.035], frontCol, 0.4);
+          }
         }
-        // Concrete Highway 24 Utility Pole right beside entrance pylon (3.jpg!)
-        mb.box(px + 5.2, 0.10, pz + 2.2, 0.34, 9.8, 0.34, '#cbd5e1', 0, 0.12);
-        mb.box(px + 5.2, 9.35, pz + 2.2, 2.25, 0.18, 0.24, '#94a3b8', 0, 0.20);
-        mb.box(px + 5.2, 8.65, pz + 2.2, 1.85, 0.14, 0.20, '#94a3b8', 0, 0.20);
+        // Concrete Highway 24 Utility Poles flanking the hospital junction (IMG_7374 right!)
+        for (const ux of [42.0, 71.0]) {
+          mb.box(ux, 0.10, 113.5, 0.32, 10.2, 0.32, '#cbd5e1', 0, 0.12);
+          mb.box(ux, 9.65, 113.5, 2.35, 0.18, 0.24, '#94a3b8', 0, 0.20);
+          mb.box(ux, 8.90, 113.5, 1.90, 0.14, 0.20, '#94a3b8', 0, 0.20);
+        }
       }
-      // Guardhouse at entrance median
-      mb.box(56, 0.42, 104, 2.2, 2.6, 2.8, '#f8fafc');
-      mb.hipRoof(56, 3.02, 104, 2.8, 0.85, 3.4, '#0f766e', 0, 0.4, 0.35);
       // Small local roadside restaurant (ร้าน สไตล์ ครัวอีสาน) near SW Highway 24
       mb.box(-128, 0.1, 104, 11, 3.2, 7.5, '#f5efe6');
       mb.hipRoof(-128, 3.3, 104, 12.2, 1.8, 8.6, '#b45309', 0, 0.65, 0.3);
@@ -2576,11 +2685,9 @@
       ]) {
         addCar(40.8, cz, Math.PI/2 + (rand()-0.5)*0.08, col);
       }
-      // Parked cars neatly arranged in the new front parking lot of ศูนย์อาหารรวมใจโชคชัย (x=80 & x=97)
-      for (let pz = 50; pz <= 74; pz += 3.2) {
-        if (rand() > 0.35) addCar(80, pz, Math.PI/2 + (rand()-0.5)*0.06, carPalette[Math.floor(rand()*carPalette.length)]);
-        if (rand() > 0.28) addCar(97, pz, -Math.PI/2 + (rand()-0.5)*0.06, carPalette[Math.floor(rand()*carPalette.length)]);
-      }
+      // Sparse vehicles parked right along the front curb of ศูนย์อาหารรวมใจโชคชัย (leaving wide apron open — IMG_7372/7373!)
+      addCar(104.8, 57.6, Math.PI/2 + 0.08, '#1e293b'); // Dark pickup near left-center entrance
+      addCar(105.6, 76.8, -Math.PI/2 - 0.05, '#334155'); // Dark sedan near South wing curb
       // Parked staff cars under rearranged West Teal & Parallel Light-Cyan Carports (IMG_7355–IMG_7357!)
       // Carport W1 (attached South of White Office Bldg, cx=-40.5, cz=22.8) — dark sedans parked West/North (IMG_7355 left!)
       addCar(-36.2, 22.8, Math.PI/2 + 0.04, '#1e293b');
@@ -2649,9 +2756,28 @@
         }
       };
 
-      // Boulevard median decorative palms/trees
-      for (let z = 40; z <= 96; z += 12) addPalm(blvdX, z, 0.88);
+      const addPine = (tx, tz, scale = 1.0) => {
+        mb.cylinder(tx, 0.35, tz, 0.10*scale, 0.20*scale, 2.2*scale, 6, '#6d503a');
+        for (let t = 0; t < 5; t++) {
+          const r = (1.65 - t * 0.28) * scale;
+          const h = (2.1 - t * 0.16) * scale;
+          mb.cone(tx, (2.0 + t * 1.45) * scale, tz, r, h, 7, t % 2 === 0 ? '#2f5e36' : '#3b7040');
+        }
+      };
+
+      // Boulevard median decorative palms (North) + tall conical Norfolk pine trees near South entrance (IMG_7372 right!)
+      for (let z = 40; z <= 64; z += 12) addPalm(blvdX, z, 0.88);
+      for (const pz of [74, 82, 90]) addPine(blvdX, pz, 0.96);
       for (let z = -95; z <= 8; z += 14) addPalm(blvdX, z, 0.92);
+
+      // Dense South-edge roadside tree grove bordering the Food Court open lot toward Highway 24 (IMG_7372/7373 center-right!)
+      for (const [tx, tz, sc] of [
+        [71.5, 91.0, 1.38], [75.8, 92.5, 1.28], [79.5, 95.0, 1.15], [70.2, 96.8, 1.05],
+        [74.2, 99.5, 0.98], [78.5, 101.8, 0.92], [83.5, 97.5, 1.08], [87.5, 100.5, 0.96],
+        [70.8, 103.5, 0.88], [75.0, 106.2, 0.85], [81.2, 105.5, 0.86], [91.5, 103.0, 0.92]
+      ]) {
+        addTree(tx, tz, sc);
+      }
 
       // Neat roadside tree line along West edge of boulevard (where old stalls used to be — 3.jpg!)
       for (let z = 38; z <= 98; z += 10) {
@@ -2740,12 +2866,12 @@
         view: { target: [52, 2, 78], yaw: -0.35, pitch: 0.42, dist: 76 }
       },
       {
-        id: 1, num: 1, label: 'ทางเข้า รพ. (ทล.24)',
-        pos: [43.2, 9.6, 111.5],
-        title: 'ป้ายหน้าโรงพยาบาลโชคชัย · ทางเข้าหลัก (ทล.24)',
-        desc: 'ป้ายหน้าโรงพยาบาลโชคชัยทรงเสาสูงหัวเอียงสีฟ้า–แดง–ขาว พร้อมตราวงกลม "อุบัติเหตุและฉุกเฉิน 24 ชม." และป้ายจราจรเลี้ยวซ้ายริมถนนสีคิ้ว–อุบลราชธานี (ทล.24)',
-        tags: ['ป้ายหน้า รพ.', 'ทล.24', 'ฉุกเฉิน 24 ชม.'],
-        view: { target: [44.8, 4.4, 111.5], yaw: 0.22, pitch: 0.13, dist: 26 }
+        id: 1, num: 1, label: 'ป้ายหน้า รพ. (ทล.24)',
+        pos: [56.0, 10.2, 110.2],
+        title: 'ป้ายหน้าโรงพยาบาลโชคชัย · เกาะกลางทางเข้าหลัก (ทล.24)',
+        desc: 'ป้ายเสาสูงเกาะกลางถนนทางเข้าหลักพร้อมกากบาทสีขาว 3 มิติคู่บนยอดสีฟ้า ตราวงกลมแดง "24 ชั่วโมง" แถบ "โรงพยาบาลมาตรฐาน HA" ด้านขาออก "« ทางออก OUT" ป้าย "หยุด" และสะพานยกระดับ ทล.24',
+        tags: ['ป้ายหน้า รพ.', 'กากบาท 3D คู่', 'ฉุกเฉิน 24 ชม.', 'สะพานยกระดับ'],
+        view: { target: [56.4, 4.4, 110.4], yaw: 2.66, pitch: 0.14, dist: 25 }
       },
       {
         id: 2, num: 2, label: 'อาคารผู้ป่วยนอก–อุบัติเหตุ',
@@ -2790,10 +2916,10 @@
       {
         id: 7, num: 7, label: 'ศูนย์อาหารรวมใจโชคชัย',
         pos: [122, 9.0, 62],
-        title: 'ศูนย์อาหารรวมใจโชคชัย และลานจอดรถด้านหน้า',
-        desc: 'อาคารศูนย์อาหารขนาดใหญ่โทนสีเทาเข้ม–ส้มอิฐฝั่งตะวันออก พร้อมลานจอดรถกว้างด้านหน้าคั่นระหว่างถนนหลักกับตัวอาคาร รวมร้านอาหารและเครื่องดื่มทั้งหมดไว้ในที่เดียว',
-        tags: ['ศูนย์อาหาร', 'ลานจอดรถด้านหน้า', 'รวมร้านค้า'],
-        view: { target: [108, 4, 62], yaw: -1.18, pitch: 0.28, dist: 82 }
+        title: 'ศูนย์อาหารรวมใจโชคชัย และลานกว้างด้านหน้า',
+        desc: 'อาคารศูนย์อาหารโทนสีเทาเข้ม–ส้มอิฐพร้อมอาคารขาวด้านเหนือ ขอบฟุตบาทขาว–แดง และลานกว้างเปิดโล่งด้านหน้าคั่นระหว่างถนนสายหลักกับตัวอาคาร มีแนวต้นไม้ใหญ่ริมถนนฝั่งใต้',
+        tags: ['ศูนย์อาหาร', 'ลานกว้างหน้าอาคาร', 'รวมร้านค้า'],
+        view: { target: [106, 3.6, 62], yaw: -1.96, pitch: 0.22, dist: 62 }
       },
       {
         id: 8, num: 8, label: 'วงเวียนหน้า รพ.',
@@ -3085,89 +3211,92 @@
 
     const staticMesh = createMeshVAO(buildSceneGeometry());
 
-    // High-res custom Canvas2D texture for the tall Highway 24 Hospital Pylon Sign (3.jpg!)
-    const createEntrancePylonTexture = (mirrorSlope = false) => {
+    // High-res custom Canvas2D texture for the tall Center-Median Hospital Pylon Sign (IMG_7374.jpeg!)
+    // isNorthExitFace=true -> North (-Z) face seen when exiting hospital: higher on RIGHT (-X), lower on LEFT (+X), "« ทางออก OUT"
+    // isNorthExitFace=false -> South (+Z) face seen from Highway 24: higher on LEFT (-X), lower on RIGHT (+X), "« ทางเข้า IN"
+    const createEntrancePylonTexture = (isNorthExitFace = false) => {
       const c = document.createElement('canvas');
       c.width = 512; c.height = 1024;
       const ctx = c.getContext('2d');
       ctx.clearRect(0, 0, 512, 1024);
 
-      // Diagonal top crown clip matching 3D sloped sky-blue roof (yL=8.45, yR=9.05 -> top drop ~72px on left)
+      // Diagonal top crown clip matching 3D sloped sky-blue header (yL=9.05 on -X, yR=8.45 on +X -> ~74px slope)
       ctx.save();
       ctx.beginPath();
-      if (!mirrorSlope) {
-        ctx.moveTo(0, 72); ctx.lineTo(512, 0); ctx.lineTo(512, 1024); ctx.lineTo(0, 1024);
+      if (isNorthExitFace) {
+        // Viewed from North (-Z): left (u=0) is +X (lower, y=74), right (u=1) is -X (higher, y=0)
+        ctx.moveTo(0, 74); ctx.lineTo(512, 0); ctx.lineTo(512, 1024); ctx.lineTo(0, 1024);
       } else {
-        ctx.moveTo(0, 0); ctx.lineTo(512, 72); ctx.lineTo(512, 1024); ctx.lineTo(0, 1024);
+        // Viewed from South (+Z): left (u=0) is -X (higher, y=0), right (u=1) is +X (lower, y=74)
+        ctx.moveTo(0, 0); ctx.lineTo(512, 74); ctx.lineTo(512, 1024); ctx.lineTo(0, 1024);
       }
       ctx.closePath();
       ctx.clip();
 
-      // 1. Sloped Sky-Blue / Cyan Crown Header (0..280px)
-      const grad = ctx.createLinearGradient(0, 0, 512, 280);
-      grad.addColorStop(0, '#0284c7'); grad.addColorStop(1, '#0ea5e9');
+      // 1. Sloped Sky-Blue Header (0..226px) + White "CHOKCHAI HOSPITAL" sub-bar (226..286px) (IMG_7374!)
+      const grad = ctx.createLinearGradient(0, 0, 512, 230);
+      grad.addColorStop(0, '#3e80ab'); grad.addColorStop(1, '#589ec9');
       ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, 512, 280);
-      // Small white medical cross emblem + bold "โรงพยาบาลโชคชัย"
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath(); ctx.arc(76, 152, 34, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#0284c7';
-      ctx.fillRect(67, 130, 18, 44); ctx.fillRect(54, 143, 44, 18);
-      ctx.font = `900 48px 'Sukhumvit Set', 'Thonburi', 'Sarabun', sans-serif`;
+      ctx.fillRect(0, 0, 512, 226);
       ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-      ctx.fillStyle = 'rgba(15, 23, 42, 0.28)';
-      ctx.fillText('โรงพยาบาลโชคชัย', 124, 146);
-      ctx.fillStyle = '#ffffff';
-      ctx.fillText('โรงพยาบาลโชคชัย', 121, 143);
-      ctx.font = `700 22px 'Inter', sans-serif`;
-      ctx.fillStyle = '#e0f2fe';
-      ctx.fillText('CHOKCHAI HOSPITAL', 122, 195);
-      // Thin white divider
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 274, 512, 8);
+      ctx.font = `800 32px 'Sukhumvit Set', 'Thonburi', 'Sarabun', sans-serif`;
+      ctx.fillStyle = '#d8eef9';
+      ctx.fillText('โรงพยาบาล', 42, 102);
+      ctx.font = `900 94px 'Sukhumvit Set', 'Thonburi', 'Sarabun', sans-serif`;
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.25)';
+      ctx.fillText('โชคชัย', 46, 174);
+      ctx.fillStyle = '#e8f4fa';
+      ctx.fillText('โชคชัย', 42, 170);
 
-      // 2. White ER / 24-Hr Band (282..506px)
-      ctx.fillStyle = '#f8fafc';
-      ctx.fillRect(0, 282, 512, 224);
-      ctx.font = `900 58px 'Sukhumvit Set', 'Thonburi', 'Sarabun', sans-serif`;
-      ctx.textAlign = 'left';
-      ctx.fillStyle = '#991b1b';
-      ctx.fillText('อุบัติเหตุ', 40, 355);
-      ctx.fillText('และฉุกเฉิน', 40, 422);
-      ctx.font = `800 22px 'Inter', sans-serif`;
-      ctx.fillStyle = '#475569';
-      ctx.fillText('EMERGENCY 24 HRS.', 42, 474);
-
-      // 3. Teal Hospital Accent Stripe (506..544px)
-      ctx.fillStyle = '#0d9488';
-      ctx.fillRect(0, 506, 512, 38);
-
-      // 4. Bold Crimson-Red Left-Turn Arrow Band (544..768px)
-      ctx.fillStyle = '#b91c1c';
-      ctx.fillRect(0, 544, 512, 224);
-      // Bold white double chevron left arrow « (3.jpg!)
-      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 22; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-      ctx.beginPath(); ctx.moveTo(118, 610); ctx.lineTo(64, 656); ctx.lineTo(118, 702); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(164, 610); ctx.lineTo(110, 656); ctx.lineTo(164, 702); ctx.stroke();
-      ctx.font = `900 52px 'Sukhumvit Set', 'Thonburi', 'Sarabun', sans-serif`;
-      ctx.textAlign = 'left'; ctx.fillStyle = '#ffffff';
-      ctx.fillText('ทางเข้า รพ.', 202, 636);
-      ctx.font = `700 28px 'Sukhumvit Set', 'Thonburi', sans-serif`;
-      ctx.fillStyle = '#fecaca';
-      ctx.fillText('เลี้ยวซ้าย 50 ม.', 204, 694);
-
-      // 5. Crisp Light-Gray Lower Structural Panel (768..1024px)
-      ctx.fillStyle = '#eef2f5';
-      ctx.fillRect(0, 768, 512, 256);
-      ctx.fillStyle = '#cbd5e1';
-      ctx.fillRect(0, 848, 512, 4);
-      ctx.fillRect(0, 932, 512, 4);
-      ctx.font = `800 32px 'Sukhumvit Set', 'Thonburi', sans-serif`;
+      // Crisp light-gray/white bar "CHOKCHAI HOSPITAL" (226..286px)
+      ctx.fillStyle = '#dfe6ec';
+      ctx.fillRect(0, 226, 512, 60);
+      ctx.font = `900 34px 'Inter', sans-serif`;
       ctx.textAlign = 'center'; ctx.fillStyle = '#334155';
-      ctx.fillText('โทร. 044-009135', 256, 892);
-      ctx.font = `700 22px 'Sukhumvit Set', 'Thonburi', sans-serif`;
-      ctx.fillStyle = '#64748b';
-      ctx.fillText('กระทรวงสาธารณสุข · จ.นครราชสีมา', 256, 976);
+      ctx.fillText('CHOKCHAI HOSPITAL', 256, 258);
+
+      // 2. Tall White ER Band (286..508px) — "อุบัติเหตุ / และฉุกเฉิน / Accident&Emergency" (IMG_7374!)
+      ctx.fillStyle = '#eef2f5';
+      ctx.fillRect(0, 286, 512, 222);
+      const erOffsetX = isNorthExitFace ? 116 : 44; // leave clean breathing room beside the protruding 24h disc!
+      ctx.textAlign = 'left';
+      ctx.font = `900 62px 'Sukhumvit Set', 'Thonburi', 'Sarabun', sans-serif`;
+      ctx.fillStyle = '#991b1b';
+      ctx.fillText('อุบัติเหตุ', erOffsetX + 26, 348);
+      ctx.fillText('และฉุกเฉิน', erOffsetX, 414);
+      ctx.font = `800 28px 'Inter', sans-serif`;
+      ctx.fillStyle = '#334155';
+      ctx.fillText('Accident&Emergency', erOffsetX + 6, 474);
+
+      // 3. Steel-Blue HA Accreditation Strip (508..552px) — "โรงพยาบาลมาตรฐาน HA" (IMG_7374!)
+      ctx.fillStyle = '#467091';
+      ctx.fillRect(0, 508, 512, 44);
+      ctx.font = `800 30px 'Sukhumvit Set', 'Thonburi', 'Sarabun', sans-serif`;
+      ctx.textAlign = 'center'; ctx.fillStyle = '#f1f5f9';
+      ctx.fillText('โรงพยาบาลมาตรฐาน HA', 256, 531);
+
+      // 4. Tall Crimson-Red Directional Arrow Band (552..774px) (IMG_7374!)
+      ctx.fillStyle = '#9e2a2b';
+      ctx.fillRect(0, 552, 512, 222);
+      // Subtle horizontal seam line across red panel
+      ctx.fillStyle = 'rgba(0,0,0,0.14)';
+      ctx.fillRect(0, 692, 512, 4);
+      // Crisp white double chevron left arrow «
+      ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 22; ctx.lineCap = 'butt'; ctx.lineJoin = 'miter';
+      ctx.beginPath(); ctx.moveTo(126, 610); ctx.lineTo(74, 658); ctx.lineTo(126, 706); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(176, 610); ctx.lineTo(124, 658); ctx.lineTo(176, 706); ctx.stroke();
+      ctx.textAlign = 'left'; ctx.fillStyle = '#f8fafc';
+      ctx.font = `800 54px 'Sukhumvit Set', 'Thonburi', 'Sarabun', sans-serif`;
+      ctx.fillText(isNorthExitFace ? 'ทางออก' : 'ทางเข้า', 210, 634);
+      ctx.font = `800 50px 'Inter', sans-serif`;
+      ctx.fillText(isNorthExitFace ? 'OUT' : 'IN', 214, 696);
+
+      // 5. Clean Light-Gray Concrete Lower Pedestal (774..1024px) with subtle panel joints (IMG_7374!)
+      ctx.fillStyle = '#d4d9de';
+      ctx.fillRect(0, 774, 512, 250);
+      ctx.fillStyle = '#b8c0c8';
+      ctx.fillRect(0, 862, 512, 4);
+      ctx.fillRect(0, 946, 512, 4);
       ctx.restore();
 
       const tex = gl.createTexture();
@@ -3181,7 +3310,7 @@
       return tex;
     };
 
-    // Circular Crimson "24 ชม." Badge Texture mounted on the protruding 3D disc (3.jpg!)
+    // Circular Crimson "24 ชั่วโมง" Badge Texture mounted on the protruding 3D disc (IMG_7374!)
     const createBadge24Texture = () => {
       const c = document.createElement('canvas');
       c.width = 256; c.height = 256;
@@ -3189,13 +3318,44 @@
       ctx.clearRect(0, 0, 256, 256);
       ctx.beginPath(); ctx.arc(128, 128, 120, 0, Math.PI * 2);
       ctx.fillStyle = '#991b1b'; ctx.fill();
-      ctx.lineWidth = 10; ctx.strokeStyle = '#ffffff'; ctx.stroke();
+      ctx.lineWidth = 8; ctx.strokeStyle = '#f8fafc'; ctx.stroke();
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillStyle = '#ffffff';
       ctx.font = `900 104px 'Inter', sans-serif`;
-      ctx.fillText('24', 128, 110);
-      ctx.font = `800 42px 'Sukhumvit Set', 'Thonburi', sans-serif`;
-      ctx.fillText('ชม.', 128, 186);
+      ctx.fillText('24', 128, 108);
+      ctx.font = `800 36px 'Sukhumvit Set', 'Thonburi', sans-serif`;
+      ctx.fillText('ชั่วโมง', 128, 184);
+      const tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      return tex;
+    };
+
+    // Crisp Thai Red Octagonal "หยุด" (STOP) Traffic Sign Texture (IMG_7374!)
+    const createStopSignTexture = () => {
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 256;
+      const ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, 256, 256);
+      const drawOct = (rad, col) => {
+        ctx.beginPath();
+        for (let i = 0; i < 8; i++) {
+          const a = (i / 8) * Math.PI * 2 + Math.PI / 8;
+          const x = 128 + Math.cos(a) * rad, y = 128 + Math.sin(a) * rad;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.fillStyle = col; ctx.fill();
+      };
+      drawOct(122, '#ffffff');
+      drawOct(110, '#b91c1c');
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#ffffff';
+      ctx.font = `900 90px 'Sukhumvit Set', 'Thonburi', 'Sarabun', sans-serif`;
+      ctx.fillText('หยุด', 128, 134);
       const tex = gl.createTexture();
       gl.bindTexture(gl.TEXTURE_2D, tex);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
@@ -3274,10 +3434,11 @@
     const signCanopyTex = createSignTexture('อาคารผู้ป่วยนอก-อุบัติเหตุ', 1024, 160, 74, '#eef5f8', '#223846');
     const signTowerTex  = createSignTexture('โรงพยาบาล โชคชัย',          768,  140, 76, '#e6ecee', '#223846');
     const signIpdTex    = createSignTexture('อาคารผู้ป่วยใน 156 เตียง',    768,  140, 62, '#f07458', '#ffffff');
-    const signFoodTex   = createSignTexture('✦  ศูนย์อาหารรวมใจโชคชัย  🍴', 1024, 192, 68, '#2a3036', '#ffffff');
+    const signFoodTex   = createSignTexture('●   ศูนย์อาหารรวมใจโชคชัย   ●', 1024, 192, 66, '#2a3036', '#ffffff');
     const signPylonF    = createEntrancePylonTexture(false);
     const signPylonB    = createEntrancePylonTexture(true);
     const signBadge24   = createBadge24Texture();
+    const signStopTex   = createStopSignTexture();
     const signLawnTex   = createLawnSignTexture();
     const signErSwTex   = createEmergencySignTexture();
     const signDentalTex = createDentalSignTexture();
@@ -3334,7 +3495,7 @@
           [1, 0, 0]
         )
       },
-      // ศูนย์อาหารรวมใจโชคชัย West-facing portal signboard (5.jpg — unobstructed proud portal at fx=122!)
+      // ศูนย์อาหารรวมใจโชคชัย West-facing portal signboard (IMG_7372/7373 — unobstructed proud portal at fx=122!)
       {
         tex: signFoodTex,
         mesh: createTexturedQuadVAO(
@@ -3343,37 +3504,46 @@
           [-1, 0, 0]
         )
       },
-      // Tall Highway 24 Hospital Entrance Pylon Sign — Front (+Z) & Back (-Z) faces (3.jpg!)
+      // Tall Center-Median Hospital Entrance Pylon Sign (px=56, pz=110.2) — South (+Z, Highway 24) & North (-Z, IMG_7374!)
       {
         tex: signPylonF,
         mesh: createTexturedQuadVAO(
-          [41.52, 0.76, 111.91], [44.88, 0.76, 111.91],
-          [44.88, 9.04, 111.91], [41.52, 9.04, 111.91],
+          [54.52, 0.78, 110.66], [57.48, 0.78, 110.66],
+          [57.48, 9.05, 110.66], [54.52, 9.05, 110.66],
           [0, 0, 1]
         )
       },
       {
         tex: signPylonB,
         mesh: createTexturedQuadVAO(
-          [44.88, 0.76, 111.09], [41.52, 0.76, 111.09],
-          [41.52, 9.04, 111.09], [44.88, 9.04, 111.09],
+          [57.48, 0.78, 109.74], [54.52, 0.78, 109.74],
+          [54.52, 9.05, 109.74], [57.48, 9.05, 109.74],
           [0, 0, -1]
         )
       },
-      // Protruding 3D Circular Red "24 ชม." Badge — Front (+Z) & Back (-Z) (3.jpg!)
+      // Protruding 3D Circular Red "24 ชั่วโมง" Badge (bx=57.64, by=5.75) — South (+Z) & North (-Z, IMG_7374!)
       {
         tex: signBadge24,
         mesh: createTexturedQuadVAO(
-          [44.38, 5.18, 112.01], [45.66, 5.18, 112.01],
-          [45.66, 6.46, 112.01], [44.38, 6.46, 112.01],
+          [56.98, 5.09, 110.76], [58.30, 5.09, 110.76],
+          [58.30, 6.41, 110.76], [56.98, 6.41, 110.76],
           [0, 0, 1]
         )
       },
       {
         tex: signBadge24,
         mesh: createTexturedQuadVAO(
-          [45.66, 5.18, 110.99], [44.38, 5.18, 110.99],
-          [44.38, 6.46, 110.99], [45.66, 6.46, 110.99],
+          [58.30, 5.09, 109.64], [56.98, 5.09, 109.64],
+          [56.98, 6.41, 109.64], [58.30, 6.41, 109.64],
+          [0, 0, -1]
+        )
+      },
+      // Red Octagonal "หยุด" (STOP) Traffic Sign facing exiting hospital drivers (-Z, IMG_7374!)
+      {
+        tex: signStopTex,
+        mesh: createTexturedQuadVAO(
+          [58.53, 2.07, 111.39], [57.57, 2.07, 111.39],
+          [57.57, 3.03, 111.39], [58.53, 3.03, 111.39],
           [0, 0, -1]
         )
       }
@@ -3383,20 +3553,20 @@
     const uTexSun = gl.getUniformLocation(texProg, 'uSunDir');
     const uTexMap = gl.getUniformLocation(texProg, 'uTex');
 
-    // Moving cars on Highway 24 for lifelike ambiance
+    // Moving cars on Highway 24 (both ground frontage lane & elevated concrete overpass deck!)
     const movingCarColors = ['#ffffff', '#334155', '#dc2626', '#2563eb', '#94a3b8', '#e2e8f0'];
     const movingCarMeshes = movingCarColors.map(hex => createMeshVAO(buildMovingCarGeometry(hex)));
     const trafficCars = [
-      { laneZ: 120.5, dir: -1, x:  180, speed: 15.5, meshIdx: 0 },
-      { laneZ: 120.5, dir: -1, x:   40, speed: 14.0, meshIdx: 1 },
-      { laneZ: 120.5, dir: -1, x: -110, speed: 16.2, meshIdx: 2 },
-      { laneZ: 123.3, dir: -1, x:  120, speed: 18.5, meshIdx: 5 },
-      { laneZ: 123.3, dir: -1, x:  -50, speed: 17.0, meshIdx: 3 },
-      { laneZ: 135.5, dir:  1, x: -170, speed: 16.0, meshIdx: 4 },
-      { laneZ: 135.5, dir:  1, x:  -20, speed: 14.8, meshIdx: 0 },
-      { laneZ: 135.5, dir:  1, x:  130, speed: 15.2, meshIdx: 1 },
-      { laneZ: 132.7, dir:  1, x:  -95, speed: 19.0, meshIdx: 2 },
-      { laneZ: 132.7, dir:  1, x:   75, speed: 17.5, meshIdx: 5 }
+      // Ground-level North frontage road (clear of overpass piers at z=126.6!)
+      { laneZ: 118.5, y: 0.06, dir: -1, x:  180, speed: 14.5, meshIdx: 0, minX: -240, maxX: 240 },
+      { laneZ: 118.5, y: 0.06, dir: -1, x:   20, speed: 13.5, meshIdx: 1, minX: -240, maxX: 240 },
+      { laneZ: 121.2, y: 0.06, dir: -1, x: -110, speed: 15.2, meshIdx: 2, minX: -240, maxX: 240 },
+      // Elevated Highway 24 Concrete Overpass Viaduct (deck topY = 5.50, x = -146..186!)
+      { laneZ: 127.6, y: 5.52, dir: -1, x:  140, speed: 18.5, meshIdx: 5, minX: -146, maxX: 186 },
+      { laneZ: 127.6, y: 5.52, dir: -1, x:  -20, speed: 17.0, meshIdx: 3, minX: -146, maxX: 186 },
+      { laneZ: 134.4, y: 5.52, dir:  1, x: -120, speed: 16.5, meshIdx: 4, minX: -146, maxX: 186 },
+      { laneZ: 134.4, y: 5.52, dir:  1, x:   30, speed: 15.8, meshIdx: 0, minX: -146, maxX: 186 },
+      { laneZ: 134.4, y: 5.52, dir:  1, x:  145, speed: 17.5, meshIdx: 1, minX: -146, maxX: 186 }
     ];
 
     // Setup 2048x2048 Shadow Map Framebuffer
@@ -3788,11 +3958,11 @@
       lastTime = now;
       const t = now * 0.001;
 
-      // Update moving traffic along Highway 24
+      // Update moving traffic along Highway 24 (frontage + elevated concrete overpass)
       for (const car of trafficCars) {
         car.x += car.dir * car.speed * dt;
-        if (car.x > 250) car.x = -250;
-        if (car.x < -250) car.x = 250;
+        if (car.x > car.maxX) car.x = car.minX;
+        if (car.x < car.minX) car.x = car.maxX;
       }
 
       // Update walkthrough keyboard/button movement
@@ -3865,7 +4035,7 @@
       gl.drawArrays(gl.TRIANGLES, 0, staticMesh.count);
 
       for (const car of trafficCars) {
-        const m = M4.translateRotateY(car.x, 0.06, car.laneZ, car.dir > 0 ? 0 : Math.PI);
+        const m = M4.translateRotateY(car.x, car.y, car.laneZ, car.dir > 0 ? 0 : Math.PI);
         gl.uniformMatrix4fv(uShModel, false, m);
         const cm = movingCarMeshes[car.meshIdx];
         gl.bindVertexArray(cm.vao);
@@ -3895,7 +4065,7 @@
       gl.drawArrays(gl.TRIANGLES, 0, staticMesh.count);
 
       for (const car of trafficCars) {
-        const m = M4.translateRotateY(car.x, 0.06, car.laneZ, car.dir > 0 ? 0 : Math.PI);
+        const m = M4.translateRotateY(car.x, car.y, car.laneZ, car.dir > 0 ? 0 : Math.PI);
         gl.uniformMatrix4fv(uMainModel, false, m);
         const cm = movingCarMeshes[car.meshIdx];
         gl.bindVertexArray(cm.vao);
