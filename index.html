@@ -2398,11 +2398,6 @@
         // Clean slender dry-grass verge strips elevated clearly (+2cm) above the apron along North & South boulevard edges (wide open seamless entry in center!)
         mb.plane(66.9, 0.125, 38.5, 2.2, 23.0, '#8f9361');
         mb.plane(66.9, 0.125, 79.0, 2.2, 20.0, '#888c5c');
-        // 5 thin wooden survey stakes with fluttering red ribbon flags across the open front lot (IMG_7372/7373!)
-        for (const [sx, sz] of [[72.5, 54.0], [75.8, 68.5], [82.5, 49.5], [86.0, 62.0], [92.5, 56.5]]) {
-          mb.cylinder(sx, 0.10, sz, 0.03, 0.03, 0.92, 4, '#78563a');
-          mb.box(sx + 0.24, 0.86, sz, 0.48, 0.12, 0.04, '#ef4444', -0.25);
-        }
         // Crisp concrete perimeter apron around food court building + red-and-white painted front curb (IMG_7373!)
         mb.box(fx, 0.06, fz, fW + 4.8, 0.18, fL + 4.8, '#dcd9d1');
         for (let i = 0; i < 16; i++) {
