@@ -809,18 +809,29 @@
         mb.box(58.5, deckY + 0.50, ovZ - ovW / 2 - 0.08, 0.64, 0.64, 0.06, '#f8fafc', 0, 0.2);
       }
 
-      // --- 3.4 MAIN CONCRETE DIVIDED BOULEVARD (NORTH-SOUTH AT x = +56) ---
+      // --- 3.4 MAIN CONCRETE DIVIDED BOULEVARD (NORTH-SOUTH AT x = +56) + DORMITORY ASPHALT ACCESS ROAD (IMG_7369–7370!) ---
       const blvdX = 56;
-      // Concrete divided boulevard running from Highway 24 (z=116) up to forest edge (z=-108)
-      mb.box(blvdX, 0.02, 4, 19.5, 0.14, 224, '#dad7ce');
-      // Center raised planted median (split around roundabout at z=26; extends cleanly to pylon plinth at z=112)
+      // Concrete divided boulevard running from Highway 24 (z=116) North to z=-84 (ending past 7-story IPD — IMG_7369!)
+      mb.box(blvdX, 0.02, 16, 19.5, 0.14, 200, '#dad7ce');
+      // Center raised planted median (split around roundabout at z=26; North section ends cleanly at z=-80!)
       mb.box(blvdX, 0.16, 73, 2.4, 0.26, 74, '#789c5b');
-      mb.box(blvdX, 0.16, -46, 2.4, 0.26, 118, '#789c5b');
+      mb.box(blvdX, 0.16, -26.5, 2.4, 0.26, 79, '#789c5b');
+      // Red-brown earth-filled North median tip with yellow curb edges (IMG_7369 right foreground!)
+      mb.box(blvdX, 0.17, -73.0, 2.4, 0.27, 14.0, '#b98962');
+      mb.plane(blvdX - 1.55, 0.175, -73.0, 0.18, 14.2, '#eab308');
+      mb.plane(blvdX + 1.55, 0.175, -73.0, 0.18, 14.2, '#eab308');
       // Concrete curb borders on median
       mb.box(blvdX, 0.16, 73, 2.8, 0.18, 74.4, '#cbd5e1');
-      mb.box(blvdX, 0.16, -46, 2.8, 0.18, 118.4, '#cbd5e1');
+      mb.box(blvdX, 0.16, -33.5, 2.8, 0.18, 93.4, '#cbd5e1');
+      // Weathered dark-asphalt transition junction at North end of boulevard turning RIGHT (East) into Staff Dormitory (IMG_7369–7370!)
+      mb.box(blvdX + 1.0, 0.02, -91.5, 22.0, 0.11, 18.0, '#726d68'); // Dark asphalt transition apron at end of concrete
+      mb.box(96.0, 0.02, -74.5, 62.0, 0.10, 15.0, '#6e6a65');        // Eastbound dark-asphalt access road across dry grass field
+      mb.box(122.0, 0.02, -69.5, 52.0, 0.11, 26.0, '#6b6762');       // Wide dark-asphalt parking apron South of Staff Dormitory
+      // Golden-tan wild grass verges framing both sides of the dormitory access road (IMG_7369 & IMG_7370!)
+      mb.box(85.0, 0.015, -86.5, 36.0, 0.07, 8.5, '#b6a06e');
+      mb.box(85.0, 0.015, -61.5, 34.0, 0.07, 10.5, '#a89462');
       // Subtle concrete slab joints & dashed lane lines
-      for (let z = -102; z <= 108; z += 10) {
+      for (let z = -78; z <= 108; z += 10) {
         if (Math.abs(z - 26) < 12) continue;
         mb.plane(blvdX - 5.2, 0.18, z, 0.2, 4.5, '#f8fafc');
         mb.plane(blvdX + 5.2, 0.18, z, 0.2, 4.5, '#f8fafc');
@@ -2453,35 +2464,112 @@
         mb.box(fx - 12.30, 3.85, fz, 1.1, 3.20, 15.8, '#2a3036', 0, 0.2); // Unobstructed dark sign panel
       }
 
-      // --- 3.12C NEW 7-STORY STAFF APARTMENT BUILDING (อาคารพักเจ้าหน้าที่ 7 ชั้น — 3.jpg, 5.jpg, 6.jpg) ---
+      // --- 3.12C NEW 7-STORY STAFF DORMITORY (อาคารพักเจ้าหน้าที่ 7 ชั้น — IMG_7369–IMG_7371!) ---
       {
-        const sx = 122, sz = -88, sW = 14.0, sL = 28.0, sH = 22.8;
-        const C_SLATE = '#8d979f', C_SLATE_LT = '#a5afb7', C_BLUE = '#2a6aa6';
-        mb.box(sx, 0.06, sz, sW + 5.0, 0.14, sL + 5.0, '#d8d4cb'); // Concrete pad
-        // Main 7-story slate-gray apartment tower
-        mb.box(sx, 0.20, sz, sW, sH, sL, C_SLATE);
-        // Signature Royal-Blue Architectural Framing Fins & Slanted Top Fascia on West Front Facade (6.jpg!)
-        mb.box(sx - sW/2 - 0.35, 0.20, sz - sL/2 + 0.6, 1.1, sH + 0.6, 1.3, C_BLUE, 0, 0.35);
-        mb.box(sx - sW/2 - 0.35, 0.20, sz + sL/2 - 0.6, 1.1, sH + 0.6, 1.3, C_BLUE, 0, 0.35);
-        mb.box(sx - sW/2 - 0.25, 0.20, sz - 5.0, 0.85, sH + 0.3, 0.85, C_BLUE, 0, 0.35);
-        mb.box(sx - sW/2 - 0.25, 0.20, sz + 5.0, 0.85, sH + 0.3, 0.85, C_BLUE, 0, 0.35);
-        mb.box(sx - sW/2 - 0.45, sH - 0.4, sz, 1.6, 1.25, sL + 0.8, C_BLUE, 0, 0.35, true); // Royal-blue crown cornice
-        // 7 floors of central white-framed corridor windows & side room balconies on West & East faces
+        const sx = 122, sz = -90, sW = 30.0, sD = 14.0, sH = 22.8;
+        const C_SKY = '#a7c7df', C_SKY_LT = '#c2dcf0', C_BLUE = '#0b74cc', C_BLUE_DK = '#074e8a', C_PLINTH = '#4a5a6a';
+        // Low raised concrete perimeter plinth & earth shoulder around dormitory
+        mb.box(sx, 0.08, sz, sW + 3.2, 0.14, sD + 2.8, '#d4d0c7');
+        mb.box(sx, 0.22, sz, sW + 0.12, 0.78, sD + 0.12, C_PLINTH); // Dark slate lower plinth band
+        // Main 7-story pale sky-blue tower (long facade along X facing SOUTH onto asphalt parking lot — IMG_7369–7371!)
+        mb.box(sx, 1.00, sz, sW, sH - 0.80, sD, C_SKY, 0, 0.08);
+        // Subtle recessed middle slate-blue shadow wall behind South balconies
+        mb.box(sx, 1.00, sz + sD/2 - 0.15, sW - 1.6, sH - 1.2, 0.35, '#647d94');
+
+        // Helper for iconic FLARED / TAPERED Royal-Blue Trapezoidal Architectural Fins (narrow at bottom, dramatically flared outward at roof — IMG_7370/7371!)
+        const addFlaredFinZ = (fx, fw, dirZ, projBot, projTop) => {
+          const zBase = sz + dirZ * (sD / 2);
+          const zBotOut = zBase + dirZ * projBot;
+          const zTopOut = zBase + dirZ * projTop;
+          const y0 = 0.22, y1 = sH + 0.35;
+          const xL = fx - fw / 2, xR = fx + fw / 2;
+          const colF = hexToRgb(C_BLUE), colS = hexToRgb('#0963b0'), colT = hexToRgb('#1684e0');
+          if (dirZ > 0) {
+            // Front sloped face (+Z), West side (-X), East side (+X), Top cap
+            mb.quad([xL, y0, zBotOut], [xR, y0, zBotOut], [xR, y1, zTopOut], [xL, y1, zTopOut], colF, 0.32);
+            mb.quad([xL, y0, zBase], [xL, y0, zBotOut], [xL, y1, zTopOut], [xL, y1, zBase], colS, 0.28);
+            mb.quad([xR, y0, zBotOut], [xR, y0, zBase], [xR, y1, zBase], [xR, y1, zTopOut], colS, 0.28);
+            mb.quad([xL, y1, zBase], [xL, y1, zTopOut], [xR, y1, zTopOut], [xR, y1, zBase], colT, 0.35);
+          } else {
+            // Rear sloped face (-Z), West side (-X), East side (+X), Top cap
+            mb.quad([xR, y0, zBotOut], [xL, y0, zBotOut], [xL, y1, zTopOut], [xR, y1, zTopOut], colF, 0.32);
+            mb.quad([xL, y0, zBotOut], [xL, y0, zBase], [xL, y1, zBase], [xL, y1, zTopOut], colS, 0.28);
+            mb.quad([xR, y0, zBase], [xR, y0, zBotOut], [xR, y1, zTopOut], [xR, y1, zBase], colS, 0.28);
+            mb.quad([xL, y1, zTopOut], [xL, y1, zBase], [xR, y1, zBase], [xR, y1, zTopOut], colT, 0.35);
+          }
+        };
+        // 4 Dramatic Flared Royal-Blue Fins on SOUTH front facade + 2 Flared Corner Fins on NORTH rear facade (IMG_7370/7371!)
+        addFlaredFinZ(sx - 14.4, 1.35,  1, 0.55, 2.55);
+        addFlaredFinZ(sx -  5.0, 1.15,  1, 0.50, 2.45);
+        addFlaredFinZ(sx +  5.0, 1.15,  1, 0.50, 2.45);
+        addFlaredFinZ(sx + 14.4, 1.35,  1, 0.55, 2.55);
+        addFlaredFinZ(sx - 14.4, 1.25, -1, 0.45, 2.15);
+        addFlaredFinZ(sx + 14.4, 1.25, -1, 0.45, 2.15);
+        // Deep royal-blue overhanging roof cornice & shadowed soffit spanning across the 4 flared South fins (IMG_7370/7371!)
+        mb.box(sx, sH - 0.15, sz + sD/2 + 1.28, sW + 0.3, 0.55, 2.65, C_BLUE_DK, 0, 0.30, true);
+        mb.box(sx, sH + 0.20, sz + sD/2 + 2.52, sW + 0.3, 0.42, 0.24, C_BLUE, 0, 0.35);
+        // Ground-floor bright sky-blue framing lintel & cantilevered front entrance canopy (IMG_7370/7371 center-right!)
+        mb.box(sx, 3.65, sz + sD/2 + 0.32, sW - 0.4, 0.42, 0.52, '#2b95e8', 0, 0.28);
+        mb.box(sx + 2.0, 3.55, sz + sD/2 + 1.45, 5.4, 0.32, 2.55, '#1d88de', 0, 0.35, true);
+        mb.box(sx + 2.0, 0.24, sz + sD/2 + 0.12, 4.4, 3.25, 0.25, '#1e293b', 0, 0.85); // Dark glass lobby entrance
+
+        // 7 Floors of architectural fenestration (exact match to IMG_7369, IMG_7370, IMG_7371!)
         for (let fl = 0; fl < 7; fl++) {
-          const wy = 1.1 + fl * 3.1;
-          // Central corridor glass bay (white framed, matching 6.jpg)
-          addWindowRow(sx - sW/2 - 0.05, wy, sz, 4.6, 1.75, 'z', -1, 1.5, '#f1f5f9');
-          // Left & right apartment room windows + AC ledges
-          addWindowRow(sx - sW/2 - 0.05, wy + 0.2, sz - 9.2, 6.2, 1.35, 'z', -1, 2.0, '#cbd5e1');
-          addWindowRow(sx - sW/2 - 0.05, wy + 0.2, sz + 9.2, 6.2, 1.35, 'z', -1, 2.0, '#cbd5e1');
-          addWindowRow(sx + sW/2 + 0.05, wy + 0.2, sz, 22.0, 1.35, 'z', 1, 2.4, '#cbd5e1');
-          // Open recessed side staircase/balcony slots on South face (visible in 6.jpg left side!)
-          mb.box(sx, wy - 0.1, sz + sL/2 + 0.05, 6.8, 1.85, 0.25, '#475569');
-          mb.box(sx, wy - 0.2, sz + sL/2 + 0.2,  7.4, 0.28, 0.45, C_SLATE_LT);
+          const wy = 1.25 + fl * 3.08;
+          // WEST end wall (-X, facing approaching cars in IMG_7370/7371): 1 crisp single column of 7 white-framed square windows + eyebrow sun-hoods!
+          mb.box(sx - sW/2 - 0.04, wy, sz, 0.10, 1.55, 1.65, '#f8fafc', 0, 0.2); // White window frame
+          mb.box(sx - sW/2 - 0.08, wy + 0.10, sz, 0.08, 1.32, 1.42, '#22303c', 0, 0.90); // Dark glass pane
+          mb.box(sx - sW/2 - 0.18, wy + 1.62, sz, 0.36, 0.16, 2.55, C_SKY_LT, 0, 0.22, true); // Crisp pale-blue horizontal eyebrow ledge
+          // Matching single column on East end wall (+X)
+          mb.box(sx + sW/2 + 0.04, wy, sz, 0.10, 1.55, 1.65, '#f8fafc', 0, 0.2);
+          mb.box(sx + sW/2 + 0.08, wy + 0.10, sz, 0.08, 1.32, 1.42, '#22303c', 0, 0.90);
+          // SOUTH front facade (+Z): 3 recessed apartment bays with dark louvered windows & white horizontal balcony rails
+          if (fl > 0) {
+            for (const bx of [sx - 9.7, sx, sx + 9.7]) {
+              addWindowRow(bx, wy + 0.28, sz + sD/2 + 0.04, 7.2, 1.25, 'x', 1, 1.85, '#cbd5e1');
+              mb.box(bx, wy - 0.05, sz + sD/2 + 0.32, 8.0, 0.24, 0.65, C_SKY_LT, 0, 0.18, true); // Balcony slab ledge
+            }
+          } else {
+            addWindowRow(sx - 9.7, wy + 0.25, sz + sD/2 + 0.04, 7.2, 1.25, 'x', 1, 1.85, '#cbd5e1');
+            addWindowRow(sx + 9.7, wy + 0.25, sz + sD/2 + 0.04, 7.2, 1.25, 'x', 1, 1.85, '#cbd5e1');
+          }
+          // North rear facade windows (-Z)
+          addWindowRow(sx, wy + 0.25, sz - sD/2 - 0.04, 24.0, 1.25, 'x', -1, 2.4, '#cbd5e1');
         }
-        // Rooftop elevator core penthouse + roof parapet & satellite dish (6.jpg)
-        mb.box(sx + 1.0, sH + 0.2, sz - 2.0, 7.5, 3.2, 10.5, C_SLATE_LT);
-        mb.box(sx + 1.0, sH + 3.4, sz - 2.0, 7.9, 0.24, 10.9, '#cbd5e1');
+        // Rooftop elevator core penthouse (visible on top in IMG_7369!)
+        mb.box(sx + 1.5, sH + 0.2, sz - 1.5, 9.0, 2.8, 6.2, '#b8d0e2');
+        mb.box(sx + 1.5, sH + 3.0, sz - 1.5, 9.4, 0.22, 6.6, '#d8e7f2');
+
+        // 2 Large Blue Wheeled Municipal Dumpsters + Solar Street-Light Pole at SE edge of Dormitory Asphalt Apron (IMG_7370/7371 right!)
+        for (const dx of [144.8, 146.4]) {
+          mb.box(dx, 0.16, -61.8, 1.25, 1.15, 0.95, '#1d4ed8', 0, 0.35);
+          mb.box(dx, 1.31, -61.8, 1.32, 0.16, 1.02, '#1e3a8a', 0, 0.3);
+        }
+        mb.cylinder(145.6, 0.12, -59.6, 0.07, 0.10, 6.6, 6, '#94a3b8', 0.4);
+        mb.box(145.6, 6.72, -60.1, 0.65, 0.10, 1.15, '#1e293b', 0, 0.55); // Solar panel light head
+
+        // --- 3.12D IPD EAST ROADSIDE DETAILS ON APPROACH TO DORMITORY (IMG_7368 & IMG_7369!) ---
+        // 3 Red-and-white portable "ห้ามจอด / NO PARKING" metal barrier frames + 2 orange traffic cones in front of IPD entrance
+        for (const [bx, bz, hasWheels] of [[42.2, -35.8, false], [43.4, -39.5, true], [44.2, -43.5, false]]) {
+          mb.box(bx, 0.16, bz, 0.10, 1.05, 1.65, '#dc2626', 0.12, 0.35);
+          mb.box(bx, 0.52, bz, 0.13, 0.52, 1.05, '#f8fafc', 0.12);
+          if (hasWheels) {
+            mb.cylinder(bx, 0.12, bz - 0.65, 0.14, 0.14, 0.10, 6, '#1e293b');
+            mb.cylinder(bx, 0.12, bz + 0.65, 0.14, 0.14, 0.10, 6, '#1e293b');
+          }
+        }
+        for (const [cx, cz] of [[40.5, -35.2], [41.2, -38.8]]) {
+          mb.cone(cx, 0.16, cz, 0.22, 0.68, 6, '#f97316', 0.25);
+        }
+        // 2 Bright Blue Plastic Trash Bins beside foreground IPD concrete utility pole (IMG_7368 bottom-left!)
+        mb.cylinder(44.5, 0.16, -33.0, 0.34, 0.26, 0.85, 8, '#1d4ed8', 0.35);
+        mb.cylinder(44.5, 0.16, -34.0, 0.34, 0.26, 0.85, 8, '#2563eb', 0.35);
+        // Row of concrete power utility poles marching straight North past IPD toward the dormitory junction (IMG_7368 & IMG_7369 left!)
+        for (const uz of [-34.6, -54.0, -72.0, -90.0, -108.0]) {
+          mb.box(45.2, 0.12, uz, 0.28, 10.6, 0.28, '#cbd5e1', 0, 0.12);
+          mb.box(45.2, 10.15, uz, 1.85, 0.16, 0.20, '#94a3b8', 0, 0.20);
+          mb.box(45.2, 9.40, uz, 1.45, 0.14, 0.18, '#94a3b8', 0, 0.20);
+        }
       }
 
       // --- 3.13 MAIN HOSPITAL ENTRANCE PYLON SIGN ON CENTER MEDIAN (AT HIGHWAY 24 OVERPASS — IMG_7374.jpeg!) ---
@@ -2588,7 +2676,7 @@
         mb.box(lx + 1.0, 7.12, lz, 0.55, 0.14, 0.35, '#fef08a');
       };
       for (let z = 44; z <= 96; z += 17) addLamp(blvdX, z);
-      for (let z = -90; z <= 6; z += 19) addLamp(blvdX, z);
+      for (let z = -70; z <= 6; z += 19) addLamp(blvdX, z);
       for (let x = -12; x <= 38; x += 16) addLamp(x, 26);
 
       // --- 3.15 VEHICLES (CARS, AMBULANCES, MOTORCYCLES) ---
@@ -2734,6 +2822,27 @@
       for (let z = 3.5; z <= 7.0; z += 1.65) {
         if (rand() > 0.2) addMoto(-32.5, z, Math.PI/2);
       }
+      // Parked vehicles & motorcycles along the 7-story Staff Dormitory South asphalt apron (IMG_7370 & IMG_7371!)
+      for (const [cx, cz, rot, col] of [
+        [111.0, -78.2, 0.08, '#334155'], // Dark charcoal hatchback on far left
+        [114.6, -78.2, 0.06, '#f8fafc'], // White SUV
+        [118.2, -78.2, 0.04, '#f1f5f9'], // White sedan
+        [121.8, -78.2, 0.05, '#f8fafc'], // White sedan
+        [133.2, -78.2, 0.06, '#f8fafc'], // White hatchback East of bikes
+        [136.6, -78.2, 0.04, '#e2e8f0'], // Silver-white sedan
+        [137.4, -63.2, -Math.PI/2 + 0.06, '#f1f5f9'], // White pickup across SE asphalt lot
+        [141.6, -62.6, 0.08, '#f8fafc']  // White sedan beside blue dumpsters
+      ]) {
+        addCar(cx, cz, rot, col);
+      }
+      for (let mx = 125.0; mx <= 130.0; mx += 1.25) {
+        addMoto(mx, -78.5, 0.12);
+      }
+      // IPD NE roadside parked motorcycles & dark pickup truck along boulevard West curb (IMG_7368 right!)
+      for (let mz = -52.5; mz >= -62.0; mz -= 1.45) {
+        addMoto(46.2, mz, Math.PI/2 + 0.25);
+      }
+      addCar(47.2, -66.0, 0.04, '#1e293b'); // Dark pickup parked past motorcycles (IMG_7368!)
 
       // --- 3.16 LOW-POLY TREES, PALMS & WOODLAND (2026 DRONE LAYOUT) ---
       const leafPalette = ['#3b7a44', '#4a8c4a', '#5a9b4e', '#2f6b3c', '#6aa352', '#427e46'];
@@ -2768,7 +2877,7 @@
       // Boulevard median decorative palms (North) + tall conical Norfolk pine trees near South entrance (IMG_7372 right!)
       for (let z = 40; z <= 64; z += 12) addPalm(blvdX, z, 0.88);
       for (const pz of [74, 82, 90]) addPine(blvdX, pz, 0.96);
-      for (let z = -95; z <= 8; z += 14) addPalm(blvdX, z, 0.92);
+      for (let z = -48; z <= 8; z += 14) addPalm(blvdX, z, 0.92);
 
       // Dense South-edge roadside tree grove bordering the Food Court open lot toward Highway 24 (IMG_7372/7373 center-right!)
       for (const [tx, tz, sc] of [
@@ -2830,7 +2939,7 @@
       // Preserved small scattered trees across the graded East expansion field & West farmland (clear of West carports!)
       for (const [tx, tz, sc] of [
         [86, 12, 0.85], [108, -8, 0.80], [92, -32, 0.78], [116, -24, 0.82],
-        [84, -62, 0.80], [102, -55, 0.75], [76, 98, 0.85], [132, 96, 0.90],
+        [86, -50, 0.80], [104, -48, 0.75], [76, 98, 0.85], [132, 96, 0.90],
         [-79, 22, 1.15], [-80, 6, 1.05], [-79, -10, 1.10], [-56, 35, 0.9], [-55, 88, 0.95],
         [-135, -25, 0.85], [-112, -55, 0.9], [-95, -80, 0.95]
       ]) {
@@ -2907,11 +3016,11 @@
       },
       {
         id: 6, num: 6, label: 'อาคารพักเจ้าหน้าที่ (7 ชั้น)',
-        pos: [122, 26.2, -88],
-        title: 'อาคารแฟลตพักเจ้าหน้าที่ 7 ชั้น',
-        desc: 'อาคารพักอาศัยบุคลากรทางการแพทย์ 7 ชั้น โทนสีเทา–น้ำเงิน ตั้งอยู่ฝั่งตะวันออกเฉียงเหนือของถนนสายหลัก รองรับเจ้าหน้าที่โรงพยาบาลโชคชัย',
-        tags: ['แฟลต 7 ชั้น', 'ที่พักบุคลากร'],
-        view: { target: [118, 11, -86], yaw: -1.15, pitch: 0.28, dist: 82 }
+        pos: [122, 26.2, -90],
+        title: 'อาคารพักเจ้าหน้าที่ 7 ชั้น & ทางเข้าลานจอดหอพัก',
+        desc: 'ทางแยกแอสฟัลต์เลี้ยวขวาจากปลายถนนคอนกรีตหลักสู่หอพักเจ้าหน้าที่ 7 ชั้น สีฟ้าอ่อน–ครีบน้ำเงินเฉียง 4 แนว พร้อมช่องหน้าต่างแนวตั้งฝั่งตะวันตก ลานจอดรถแอสฟัลต์กว้างด้านหน้าและถังขยะสีน้ำเงิน',
+        tags: ['หอพัก 7 ชั้น', 'ทางเข้าหอพัก', 'ครีบน้ำเงินเฉียง'],
+        view: { target: [120, 9.0, -82], yaw: -0.78, pitch: 0.14, dist: 56 }
       },
       {
         id: 7, num: 7, label: 'ศูนย์อาหารรวมใจโชคชัย',
