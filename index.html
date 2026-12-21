@@ -1648,27 +1648,27 @@
         mb.box(-23.0, 0.96, -15.9, 3.65, 0.06, 0.06, '#f97316');
         mb.box(-23.0, 0.50, -15.9, 3.65, 0.05, 0.05, '#f8fafc');
 
-        // --- 3.9D NORTH-WEST DIRT LANE & CONCRETE UTILITY BUILDING WITH 3 GRAY ROLL-UP DOORS (IMG_7367!) ---
+        // --- 3.9D WASTEWATER TREATMENT PLANT (โรงบำบัดน้ำเสีย — 3 GRAY ROLL-UP DOORS) & NORTH DIRT LANE (IMG_7367 & RED LINE!) ---
         {
-          // Straight compacted dirt/sandy driveway leading West from NW yard to the utility building
-          mb.box(-59.5, 0.01, -31.5, 39.0, 0.08, 5.2, '#c8a982');
-          mb.box(-79.5, 0.02, -31.5, 12.0, 0.09, 17.0, '#c8a982');
-          // Concrete utility/storage building facing East (+X) with raised plinth, overhanging flat roof & 3 wide gray roll-up doors
-          const ux = -82.5, uz = -31.5;
-          mb.box(ux, 0.08, uz, 8.2, 0.62, 13.8, '#e2e8f0'); // Raised concrete plinth
-          mb.box(ux, 0.70, uz, 7.6, 3.45, 13.0, '#d6dadf', 0, 0.18); // Light-gray concrete walls
-          mb.box(ux + 0.55, 4.15, uz, 10.2, 0.34, 15.2, '#cbd5e1', 0, 0.35, true); // Crisp overhanging cantilevered flat roof
-          for (const dzOff of [-4.0, 0.0, 4.0]) {
-            mb.box(ux + 3.84, 0.72, uz + dzOff, 0.10, 2.72, 3.15, '#64748b', 0, 0.45); // Gray roll-up shutter door
-            mb.box(ux + 3.88, 3.38, uz + dzOff, 0.14, 0.18, 3.25, '#475569', 0, 0.4); // Shutter box lip
+          // Straight compacted dirt/sandy lane heading NORTH (-Z) along x = -34 from NW corner to Wastewater Treatment Plant
+          const lx = -34.0, uz = -64.5;
+          mb.box(lx, 0.01, -41.5, 5.4, 0.08, 42.0, '#c8a982');        // Straight Northbound dirt lane (z = -20.5 .. -62.5)
+          mb.box(lx, 0.02, uz + 2.0, 17.2, 0.09, 13.0, '#c8a982');    // Wide compacted gravel pad around plant
+          // Concrete Wastewater Treatment Plant facing SOUTH (+Z) with raised plinth, overhanging flat roof & 3 wide gray roll-up doors
+          mb.box(lx, 0.08, uz, 13.8, 0.62, 8.2, '#e2e8f0');           // Raised concrete plinth
+          mb.box(lx, 0.70, uz, 13.0, 3.45, 7.6, '#d6dadf', 0, 0.18);  // Light-gray concrete walls
+          mb.box(lx, 4.15, uz + 0.55, 15.2, 0.34, 10.2, '#cbd5e1', 0, 0.35, true); // Overhanging cantilevered flat roof
+          for (const dxOff of [-4.0, 0.0, 4.0]) {
+            mb.box(lx + dxOff, 0.72, uz + 3.84, 3.15, 2.72, 0.10, '#64748b', 0, 0.45); // Gray roll-up shutter door
+            mb.box(lx + dxOff, 3.38, uz + 3.88, 3.25, 0.18, 0.14, '#475569', 0, 0.4);  // Shutter box lip
           }
-          // Tall concrete utility pole on South/left edge of the dirt lane (IMG_7367!)
-          mb.box(-57.5, 0.06, -28.0, 0.28, 11.4, 0.28, '#cbd5e1', 0, 0.12);
-          // Low red-and-white horizontal metal barrier bar on North/right grassy edge of the dirt lane (IMG_7367!)
-          mb.cylinder(-56.2, 0.06, -35.2, 0.05, 0.05, 0.72, 4, '#dc2626');
-          mb.cylinder(-53.4, 0.06, -35.2, 0.05, 0.05, 0.72, 4, '#dc2626');
+          // Tall concrete utility pole on West/left edge of the North dirt lane (IMG_7367!)
+          mb.box(lx - 3.6, 0.06, -34.5, 0.28, 11.4, 0.28, '#cbd5e1', 0, 0.12);
+          // Low red-and-white horizontal metal barrier bar on East/right grassy edge of the North dirt lane (IMG_7367!)
+          mb.cylinder(lx + 4.4, 0.06, -33.5, 0.05, 0.05, 0.72, 4, '#dc2626');
+          mb.cylinder(lx + 4.4, 0.06, -30.7, 0.05, 0.05, 0.72, 4, '#dc2626');
           for (let i = 0; i < 6; i++) {
-            mb.box(-55.9 + i * 0.46, 0.68, -35.2, 0.44, 0.14, 0.10, i % 2 === 0 ? '#dc2626' : '#f8fafc');
+            mb.box(lx + 4.4, 0.68, -33.2 + i * 0.46, 0.10, 0.14, 0.44, i % 2 === 0 ? '#dc2626' : '#f8fafc');
           }
         }
       }
@@ -2394,13 +2394,11 @@
       {
         const fx = 122, fz = 62, fW = 24.0, fL = 36.0;
         const C_CHAR = '#3a4148', C_CHAR_ROOF = '#49525a', C_TERRA = '#d9573b';
-        // Wide open weathered dark-asphalt / compacted-gravel apron stretching from boulevard (x=66) to Food Court (x=109) (IMG_7372/7373!)
-        mb.box(88.5, 0.015, 58.0, 45.0, 0.09, 64.0, '#787169'); // Weathered dark asphalt-gravel apron (no painted stalls!)
-        // Dry-grassy verge patches transitioning gently along the concrete boulevard edge (IMG_7372/7373 foreground!)
-        mb.box(67.8, 0.025, 42.0, 4.2, 0.08, 22.0, '#969464');
-        mb.box(67.8, 0.025, 74.0, 4.2, 0.08, 16.0, '#8d905d');
-        // Wide compacted gravel entry sweep from boulevard into the open apron
-        mb.box(69.5, 0.025, 58.5, 8.5, 0.085, 14.0, '#857d74');
+        // Wide open weathered dark-asphalt / compacted-gravel apron stretching seamlessly from boulevard (x=65.8) to Food Court (x=109) (IMG_7372/7373!)
+        mb.box(88.4, 0.015, 58.0, 45.4, 0.09, 64.0, '#787169'); // Single uniform dark asphalt-gravel surface (topY = 0.105, zero coplanar z-fighting!)
+        // Clean slender dry-grass verge strips elevated clearly (+2cm) above the apron along North & South boulevard edges (wide open seamless entry in center!)
+        mb.plane(66.9, 0.125, 38.5, 2.2, 23.0, '#8f9361');
+        mb.plane(66.9, 0.125, 79.0, 2.2, 20.0, '#888c5c');
         // 5 thin wooden survey stakes with fluttering red ribbon flags across the open front lot (IMG_7372/7373!)
         for (const [sx, sz] of [[72.5, 54.0], [75.8, 68.5], [82.5, 49.5], [86.0, 62.0], [92.5, 56.5]]) {
           mb.cylinder(sx, 0.10, sz, 0.03, 0.03, 0.92, 4, '#78563a');
@@ -2911,7 +2909,7 @@
         const x = -72 + rand() * 82; // stays West of x=+10 (clear of IPD building!)
         const z = -30 - rand() * 78;
         if (x < -42 && z > -65 && (x + z * 0.55) < -68) continue;
-        if (x < -38 && z > -42 && z < -20) continue; // Clear NW dirt lane & roll-up utility building (IMG_7367!)
+        if (x > -47 && x < -21 && z > -75 && z < -20) continue; // Clear North dirt lane & Wastewater Treatment Plant (โรงบำบัดน้ำเสีย!)
         addTree(x, z, 0.85 + rand() * 0.65);
       }
       // Trees North of the 7-story IPD building
@@ -3065,9 +3063,9 @@
       {
         id: 12, num: 12, label: 'ข้างตึกผู้ป่วยนอก',
         pos: [-24.5, 4.2, -7.8],
-        title: 'พื้นที่ข้างอาคารผู้ป่วยนอก (ฝั่งตะวันตก) & อาคารเก็บของ NW',
-        desc: 'ผนังฝั่งตะวันตกตึก OPD–ER พร้อมท่อดูดอากาศสเตนเลส แผ่นบอร์ดสีส้ม แอร์คอมเพรสเซอร์ แถวตู้คอนเทนเนอร์ 3 หลังต่อกัน (ตู้ขาว–ตู้ครีมกรอบฟ้า–ตู้แดงอิฐ) ลานจอดมอเตอร์ไซค์ใต้ชายคา รถเก๋งฝั่งตะวันตก/NW และทางดินไปอาคารประตูม้วน 3 บาน',
-        tags: ['ตู้คอนเทนเนอร์ 3 หลัง', 'มอเตอร์ไซค์ข้างตึก', 'ประตูม้วน 3 บาน'],
+        title: 'พื้นที่ข้างอาคารผู้ป่วยนอก (ฝั่งตะวันตก) & ทางไปโรงบำบัดน้ำเสีย',
+        desc: 'ผนังฝั่งตะวันตกตึก OPD–ER พร้อมท่อดูดอากาศสเตนเลส แผ่นบอร์ดสีส้ม แอร์คอมเพรสเซอร์ แถวตู้คอนเทนเนอร์ 3 หลังต่อกัน (ตู้ขาว–ตู้ครีมกรอบฟ้า–ตู้แดงอิฐ) ลานจอดมอเตอร์ไซค์ใต้ชายคา รถเก๋งฝั่งตะวันตก/NW และทางดินตรงขึ้นทิศเหนือสู่โรงบำบัดน้ำเสียประตูม้วน 3 บาน',
+        tags: ['ตู้คอนเทนเนอร์ 3 หลัง', 'มอเตอร์ไซค์ข้างตึก', 'โรงบำบัดน้ำเสีย'],
         view: { target: [-25.0, 2.0, -7.0], yaw: -0.22, pitch: 0.26, dist: 32 }
       }
     ];
