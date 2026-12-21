@@ -1481,13 +1481,13 @@
           mb.cylinder(gx + 3.4, 0.18, pz, 0.06, 0.06, 2.58, 5, '#94a3b8');
           mb.cylinder(gx - 3.4, 0.18, pz, 0.06, 0.06, 2.58, 5, '#94a3b8');
         }
-        // Big Lush Iconic Shade Tree directly in front (East/NE) of the EMS garage (foreground center-right of IMG_7355!)
-        mb.cylinder(-31.8, 0.08, -6.8, 0.32, 0.44, 3.2, 7, '#6d503a');
-        mb.icoSphere(-31.8, 5.4, -6.8, 3.9, 2.9, 3.8, '#3f7637');
-        mb.icoSphere(-29.8, 4.7, -5.2, 2.6, 2.1, 2.6, '#508a40');
-        mb.icoSphere(-33.6, 4.9, -8.2, 2.8, 2.3, 2.7, '#49823c');
+        // Big Lush Iconic Shade Tree beside EMS garage NE corner (nudged slightly NW to clear the 3 connected OPD-ER West cabins & parked cars!)
+        mb.cylinder(-32.4, 0.08, -10.4, 0.32, 0.44, 3.2, 7, '#6d503a');
+        mb.icoSphere(-32.4, 5.4, -10.4, 3.8, 2.8, 3.7, '#3f7637');
+        mb.icoSphere(-30.5, 4.7, -8.9, 2.4, 2.0, 2.4, '#508a40');
+        mb.icoSphere(-34.1, 4.9, -11.8, 2.7, 2.2, 2.6, '#49823c');
         // Little white stool tucked under the big shade tree (cute detail from IMG_7355!)
-        mb.box(-31.2, 0.10, -5.6, 0.46, 0.48, 0.46, '#f8fafc', 0, 0.2);
+        mb.box(-31.8, 0.10, -9.2, 0.46, 0.48, 0.46, '#f8fafc', 0, 0.2);
 
         // Red-and-white striped low rectangular concrete safety frame on gravel yard (IMG_7350 bottom-right!)
         const bx = -44.2, bz = 10.6;
@@ -1501,13 +1501,106 @@
           mb.box(sx, 0.62, bz + 0.45, 0.38, 0.12, 0.12, i % 2 === 0 ? '#f8fafc' : '#dc2626');
         }
 
-        // Brick-Red Modular Container/Office Cabin tucked cleanly along NW side of OPD-ER (IMG_7350 left!)
-        const rx = -26.4, rz = -15.6;
-        mb.box(rx, 0.16, rz, 5.2, 2.75, 2.7, '#a63a2b', 0, 0.22);
-        mb.box(rx, 2.90, rz, 5.5, 0.16, 3.0, '#e2e8f0', 0, 0.35, true);
-        mb.box(rx - 1.2, 1.35, rz + 1.38, 1.05, 0.92, 0.08, '#1e293b', 0, 0.90);
-        mb.box(rx + 0.9, 1.35, rz + 1.38, 1.05, 0.92, 0.08, '#1e293b', 0, 0.90);
-        mb.box(rx - 2.62, 0.30, rz, 0.08, 2.05, 0.92, '#7c2d12', 0, 0.25);
+        // --- 3.9C WEST FLANK OF OPD–ER: WALL FIXTURES, 3 CONNECTED MODULAR CABINS & NW UTILITY BUILDING (IMG_7362–IMG_7367!) ---
+        // Concrete motorcycle apron & sandy patch along OPD-ER West wall (IMG_7362!)
+        mb.box(-22.8, 0.08, -7.2, 5.2, 0.10, 15.6, '#d6d1c6');
+        mb.box(-24.4, 0.09, -0.4, 6.2, 0.06, 3.2, '#d8be92'); // Warm sandy patch at South entry of motorcycle bay
+        // Low horizontal galvanized steel pipe barrier rail at South edge of motorcycle bay (IMG_7362/7363!)
+        mb.cylinder(-24.0, 0.12, -1.6, 0.045, 0.045, 0.92, 5, '#94a3b8', 0.45);
+        mb.cylinder(-20.6, 0.12, -1.6, 0.045, 0.045, 0.92, 5, '#94a3b8', 0.45);
+        mb.box(-22.3, 0.96, -1.6, 3.6, 0.07, 0.07, '#cbd5e1', 0, 0.55);
+
+        // OPD-ER West wall ground-floor fixtures (x = -20.0, cerulean-blue plinth + mint wall — IMG_7362/7366!)
+        // 2 tall shiny galvanized circular exhaust ducts + white wall-mounted hood box on South-West wall
+        mb.box(-20.38, 1.38, 9.5, 0.58, 0.55, 2.35, '#f1f5f9', 0, 0.35);
+        for (const dz of [8.8, 10.2]) {
+          mb.cylinder(-20.42, 1.82, dz, 0.18, 0.18, 2.48, 8, '#cbd5e1', 0.78);
+          mb.box(-20.22, 3.10, dz, 0.42, 0.08, 0.42, '#94a3b8', 0, 0.6); // steel wall bracket
+        }
+        // Iconic orange spinal backboard leaning upright against the blue plinth (IMG_7362 right!)
+        mb.box(-20.36, 0.16, 7.6, 0.09, 1.82, 0.46, '#f97316', 0, 0.25);
+        mb.box(-20.40, 0.55, 7.6, 0.04, 0.22, 0.24, '#facc15', 0, 0.2); // warning label sticker
+        // Row of white outdoor AC condenser units along West wall + small sloped window awning (IMG_7362/7366!)
+        for (const az of [-10.2, -7.8, -5.0, -2.0, 5.2]) {
+          mb.box(-20.30, 1.55, az, 0.48, 0.68, 0.85, '#e8eef2', 0, 0.25);
+          mb.box(-20.56, 1.66, az, 0.04, 0.40, 0.40, '#64748b'); // AC fan grille
+        }
+        mb.box(-20.55, 2.55, -2.4, 0.95, 0.12, 2.2, '#cbd5e1', 0, 0.45); // Small sloped metal awning
+        // NW rear extension wall details: striped white-gray window awning, rectangular HVAC duct & metal junction box (IMG_7366!)
+        mb.box(-20.52, 2.45, -11.4, 0.92, 0.16, 1.9, '#94a3b8', 0, 0.4);
+        mb.box(-20.38, 1.95, -9.2, 0.52, 0.58, 1.65, '#d6cfc2', 0, 0.35); // Electrical junction cabinet
+        mb.box(-20.42, 2.45, -9.8, 0.38, 1.75, 0.38, '#cbd5e1', 0, 0.65); // Vertical rectangular HVAC duct
+
+        // Compact row of 3 connected modular cabins lined up North–South at x = -25.4 (facing East toward OPD-ER — IMG_7362–IMG_7366!)
+        const cabX = -25.4;
+        // 1) South unit (white/cream vertical-ribbed cold-room/storage box + concrete door ramp + side cabinet + rooftop AC)
+        {
+          const wz = -3.8;
+          mb.box(cabX, 0.16, wz, 2.6, 2.65, 3.2, '#f4f1ea', 0, 0.18);
+          mb.box(cabX, 0.16, wz + 2.05, 1.85, 0.18, 0.95, '#d6d1c6'); // Concrete entry ramp (IMG_7363!)
+          mb.box(cabX, 0.24, wz + 1.63, 1.65, 2.15, 0.08, '#e8e4da', 0, 0.22); // Narrow white front door
+          mb.box(cabX - 1.68, 0.16, wz + 0.55, 0.78, 1.55, 1.65, '#f8fafc', 0, 0.2); // Small white West side cabinet
+          mb.box(cabX + 0.55, 2.81, wz - 0.85, 0.68, 0.75, 0.88, '#e2e8f0', 0, 0.3); // Rooftop AC compressor box
+        }
+        // 2) Middle unit (cream modular office container with bright sky-blue steel corner frame! — IMG_7362/7364!)
+        {
+          const cz = -7.7, w = 2.8, d = 4.6, h = 2.72;
+          mb.box(cabX, 0.16, cz, w, h, d, '#ebe6da', 0, 0.2);
+          mb.box(cabX, 2.88, cz, w + 0.12, 0.14, d + 0.12, '#3b82f6', 0, 0.42); // Blue top frame rim
+          mb.box(cabX, 2.94, cz, w - 0.16, 0.09, d - 0.16, '#ebe6da', 0, 0.25); // Cream/white inset roof panel
+          mb.box(cabX, 0.14, cz, w + 0.12, 0.14, d + 0.12, '#2563eb', 0, 0.42); // Blue bottom frame rim
+          for (const [fx, fz] of [[-w/2, -d/2], [w/2, -d/2], [-w/2, d/2], [w/2, d/2]]) {
+            mb.box(cabX + fx, 0.14, cz + fz, 0.18, h + 0.18, 0.18, '#2563eb', 0, 0.42); // Blue corner posts
+          }
+          // 2 small awning-covered sliding windows on West face + 1 on East face
+          for (const wzOff of [-1.05, 0.75]) {
+            mb.box(cabX - w/2 - 0.04, 1.25, cz + wzOff, 0.08, 0.96, 0.78, '#334155', 0, 0.88);
+            mb.box(cabX - w/2 - 0.18, 2.22, cz + wzOff, 0.32, 0.06, 0.88, '#cbd5e1', 0, 0.4);
+          }
+          mb.box(cabX + w/2 + 0.04, 1.32, cz - 0.3, 0.08, 0.88, 1.15, '#334155', 0, 0.88);
+        }
+        // 3) North unit (brick-red horizontal-siding modular office cabin + dark overhang roof + 2 light-blue PVC pipes — IMG_7364/7366!)
+        {
+          const rz = -12.6, w = 3.0, d = 5.2, h = 2.82;
+          mb.box(cabX, 0.16, rz, w, h, d, '#a63a2b', 0, 0.22);
+          mb.box(cabX + 0.25, 2.98, rz, w + 1.05, 0.16, d + 0.55, '#4b5563', 0, 0.38, true); // Dark overhang roof + motorcycle eave
+          for (const wzOff of [-1.25, 0.95]) {
+            mb.box(cabX - w/2 - 0.04, 1.32, rz + wzOff, 0.08, 0.95, 1.05, '#1e293b', 0, 0.90);
+          }
+          // Two light-blue vertical PVC pipes along West corner (distinctive detail from IMG_7364!)
+          for (const pzOff of [1.85, 2.18]) {
+            mb.cylinder(cabX - w/2 - 0.20, 0.14, rz + pzOff, 0.06, 0.06, 2.65, 5, '#60a5fa', 0.35);
+          }
+        }
+        // Low orange-and-white metal barrier frame at NW corner of parked cars (IMG_7366 foreground!)
+        mb.cylinder(-24.8, 0.14, -15.9, 0.035, 0.035, 0.88, 4, '#f97316');
+        mb.cylinder(-21.2, 0.14, -15.9, 0.035, 0.035, 0.88, 4, '#f97316');
+        mb.box(-23.0, 0.96, -15.9, 3.65, 0.06, 0.06, '#f97316');
+        mb.box(-23.0, 0.50, -15.9, 3.65, 0.05, 0.05, '#f8fafc');
+
+        // --- 3.9D NORTH-WEST DIRT LANE & CONCRETE UTILITY BUILDING WITH 3 GRAY ROLL-UP DOORS (IMG_7367!) ---
+        {
+          // Straight compacted dirt/sandy driveway leading West from NW yard to the utility building
+          mb.box(-59.5, 0.01, -31.5, 39.0, 0.08, 5.2, '#c8a982');
+          mb.box(-79.5, 0.02, -31.5, 12.0, 0.09, 17.0, '#c8a982');
+          // Concrete utility/storage building facing East (+X) with raised plinth, overhanging flat roof & 3 wide gray roll-up doors
+          const ux = -82.5, uz = -31.5;
+          mb.box(ux, 0.08, uz, 8.2, 0.62, 13.8, '#e2e8f0'); // Raised concrete plinth
+          mb.box(ux, 0.70, uz, 7.6, 3.45, 13.0, '#d6dadf', 0, 0.18); // Light-gray concrete walls
+          mb.box(ux + 0.55, 4.15, uz, 10.2, 0.34, 15.2, '#cbd5e1', 0, 0.35, true); // Crisp overhanging cantilevered flat roof
+          for (const dzOff of [-4.0, 0.0, 4.0]) {
+            mb.box(ux + 3.84, 0.72, uz + dzOff, 0.10, 2.72, 3.15, '#64748b', 0, 0.45); // Gray roll-up shutter door
+            mb.box(ux + 3.88, 3.38, uz + dzOff, 0.14, 0.18, 3.25, '#475569', 0, 0.4); // Shutter box lip
+          }
+          // Tall concrete utility pole on South/left edge of the dirt lane (IMG_7367!)
+          mb.box(-57.5, 0.06, -28.0, 0.28, 11.4, 0.28, '#cbd5e1', 0, 0.12);
+          // Low red-and-white horizontal metal barrier bar on North/right grassy edge of the dirt lane (IMG_7367!)
+          mb.cylinder(-56.2, 0.06, -35.2, 0.05, 0.05, 0.72, 4, '#dc2626');
+          mb.cylinder(-53.4, 0.06, -35.2, 0.05, 0.05, 0.72, 4, '#dc2626');
+          for (let i = 0; i < 6; i++) {
+            mb.box(-55.9 + i * 0.46, 0.68, -35.2, 0.44, 0.14, 0.10, i % 2 === 0 ? '#dc2626' : '#f8fafc');
+          }
+        }
       }
 
       // --- 3.10 SILVER ARCHED COVERED WALKWAY (ทางเดินเชื่อม OPD-ER <-> อาคารผู้ป่วยใน 7 ชั้น — 1.jpg & 2.jpg) ---
@@ -2509,16 +2602,28 @@
         addCar(-63.2, pz, Math.PI/2, col);
       }
       // Open sandy-gravel cars parked North-East of the lean-to shelter (right foreground of IMG_7355!)
-      addCar(-31.8, -16.5, 0.05, '#f8fafc');
-      addCar(-28.0, -17.5, -0.04, '#334155');
+      addCar(-31.8, -17.2, 0.05, '#f8fafc');
+      // Silver hatchback & dark-gray sedan parked right along West side of the 3 connected cabins (IMG_7362/7363/7364!)
+      addCar(-29.1, -3.8, 0.04, '#94a3b8');
+      addCar(-29.1, -8.2, -0.02, '#475569');
+      // 3 parked cars side-by-side at NW corner behind the orange-and-white barrier (white, silver, gray — IMG_7366!)
+      addCar(-25.8, -18.2, 0.0, '#f8fafc');
+      addCar(-22.8, -18.2, 0.0, '#cbd5e1');
+      addCar(-19.8, -18.2, 0.0, '#64748b');
       // Two cars parked along OPD-ER West driveway wall (bottom of IMG_7356/7357!)
-      addCar(-24.8, 7.6, 0.0, '#475569');
-      addCar(-24.8, 12.2, 0.0, '#1e293b');
+      addCar(-24.8, 8.4, 0.0, '#475569');
+      addCar(-24.8, 12.8, 0.0, '#1e293b');
       // Ambulances at foot of OPD-ER sloped East driveway ramp (8.jpg!), West ER bay, and IPD courtyard side
       addAmbulance(15.2, 15.2, Math.PI/2 + 0.14);
-      addAmbulance(-24.8, 1.2, 0);
+      addAmbulance(-24.8, 2.4, 0);
       addAmbulance(14.0, -25.0, Math.PI/2);
-      // Motorcycles neatly parked beside EMS garage South-East corner (clear of patio & driveway)
+      // Motorcycles neatly parked in the covered aisle between OPD-ER West wall and the 3 modular cabins (IMG_7362/7363/7366!)
+      for (let z = -12.6; z <= -3.2; z += 1.35) {
+        addMoto(-21.6, z, Math.PI/2 + (rand()-0.5)*0.12);
+      }
+      // Single foreground dark-blue/black motorcycle beside the sandy patch (IMG_7362 foreground!)
+      addMoto(-22.2, -0.2, -0.45);
+      // Motorcycles parked near EMS garage South-East corner (clear of patio & driveway)
       for (let z = 3.5; z <= 7.0; z += 1.65) {
         if (rand() > 0.2) addMoto(-32.5, z, Math.PI/2);
       }
@@ -2566,11 +2671,12 @@
         }
       }
 
-      // Northern woodland behind OPD-ER & West of the new 7-story IPD building (cleared around IPD!)
+      // Northern woodland behind OPD-ER & West of the new 7-story IPD building (cleared around IPD & NW utility building!)
       for (let i = 0; i < 72; i++) {
         const x = -72 + rand() * 82; // stays West of x=+10 (clear of IPD building!)
         const z = -30 - rand() * 78;
         if (x < -42 && z > -65 && (x + z * 0.55) < -68) continue;
+        if (x < -38 && z > -42 && z < -20) continue; // Clear NW dirt lane & roll-up utility building (IMG_7367!)
         addTree(x, z, 0.85 + rand() * 0.65);
       }
       // Trees North of the 7-story IPD building
@@ -2720,6 +2826,14 @@
         desc: 'ผังจริงฝั่งตะวันตกของอาคารผู้ป่วยนอก: อาคารสำนักงานสีขาวเชื่อมตรงกลาง ด้านใต้ติดโรงจอดรถหลังคาสีเขียวอมฟ้า (W1) ด้านเหนือติดโรงจอดรถพยาบาล EMS ลายตารางเขียว–เหลืองพร้อมรถกระบะและต้นไม้ใหญ่ โดยมีหลังคาสีฟ้าเทอร์ควอยซ์ 2 แถวขนานแนวเหนือ–ใต้ (W2 & W3) อยู่ด้านหลัง',
         tags: ['รถพยาบาล EMS', 'หลังคาสีฟ้า 2 แถว', 'ฝั่งตะวันตก'],
         view: { target: [-48, 2.2, 4.0], yaw: 0.72, pitch: 0.28, dist: 64 }
+      },
+      {
+        id: 12, num: 12, label: 'ข้างตึกผู้ป่วยนอก',
+        pos: [-24.5, 4.2, -7.8],
+        title: 'พื้นที่ข้างอาคารผู้ป่วยนอก (ฝั่งตะวันตก) & อาคารเก็บของ NW',
+        desc: 'ผนังฝั่งตะวันตกตึก OPD–ER พร้อมท่อดูดอากาศสเตนเลส แผ่นบอร์ดสีส้ม แอร์คอมเพรสเซอร์ แถวตู้คอนเทนเนอร์ 3 หลังต่อกัน (ตู้ขาว–ตู้ครีมกรอบฟ้า–ตู้แดงอิฐ) ลานจอดมอเตอร์ไซค์ใต้ชายคา รถเก๋งฝั่งตะวันตก/NW และทางดินไปอาคารประตูม้วน 3 บาน',
+        tags: ['ตู้คอนเทนเนอร์ 3 หลัง', 'มอเตอร์ไซค์ข้างตึก', 'ประตูม้วน 3 บาน'],
+        view: { target: [-25.0, 2.0, -7.0], yaw: -0.22, pitch: 0.26, dist: 32 }
       }
     ];
 
