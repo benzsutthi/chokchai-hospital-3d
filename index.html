@@ -2750,9 +2750,6 @@
       }
       // Open sandy-gravel cars parked North-East of the lean-to shelter (right foreground of IMG_7355!)
       addCar(-31.8, -17.2, 0.05, '#f8fafc');
-      // Silver hatchback & dark-gray sedan parked right along West side of the 3 connected cabins (IMG_7362/7363/7364!)
-      addCar(-29.1, 5.2, 0.04, '#94a3b8');
-      addCar(-29.1, 0.8, -0.02, '#475569');
       // 3 parked cars side-by-side behind the orange-and-white barrier North of the red cabin (clear of OPD-ER West wall x=-20 — IMG_7366!)
       addCar(-28.6, -9.6, 0.0, '#64748b');
       addCar(-25.5, -9.6, 0.0, '#cbd5e1');
@@ -2766,10 +2763,6 @@
       }
       // Single foreground dark-blue/black motorcycle beside the sandy patch (IMG_7362 foreground!)
       addMoto(-22.2, 8.8, -0.45);
-      // Motorcycles parked near EMS garage South-East corner (clear of patio & driveway)
-      for (let z = 3.5; z <= 7.0; z += 1.65) {
-        if (rand() > 0.2) addMoto(-32.5, z, Math.PI/2);
-      }
       // Parked vehicles & motorcycles along the 7-story Staff Dormitory South asphalt apron (IMG_7370 & IMG_7371!)
       for (const [cx, cz, rot, col] of [
         [111.0, -94.7, 0.08, '#334155'], // Dark charcoal hatchback on far left
