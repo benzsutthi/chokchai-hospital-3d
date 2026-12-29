@@ -858,17 +858,47 @@
         mb.box(blvdX + 10.2, 0.15, 102 + i * 2.2, 0.45, 0.22, 2.1, cCol);
       }
 
-      // --- 3.5 ROUNDABOUT (วงเวียนหน้าโรงพยาบาล AT x=56, z=26) ---
+      // --- 3.5 ROUNDABOUT (วงเวียนหน้าโรงพยาบาล AT x=56, z=26 — photo-2.jpg & photo-3.jpg!) ---
       mb.cylinder(blvdX, 0.04, 26, 12.2, 12.2, 0.13, 24, '#dad7ce');
-      mb.cylinder(blvdX, 0.17, 26, 5.4, 5.8, 0.30, 20, '#e2e8f0');
-      mb.cylinder(blvdX, 0.44, 26, 5.0, 5.1, 0.14, 20, '#6da152');
-      // Decorative center planter + shrubs in roundabout
-      mb.cylinder(blvdX, 0.55, 26, 1.8, 2.2, 0.75, 12, '#f1f5f9');
-      mb.icoSphere(blvdX, 2.0, 26, 2.2, 1.5, 2.2, '#3d7d46');
-      for (let a = 0; a < 6; a++) {
-        const ang = (a / 6) * Math.PI * 2;
-        mb.icoSphere(blvdX + Math.cos(ang)*3.2, 0.9, 26 + Math.sin(ang)*3.2, 0.85, 0.65, 0.85, '#599449');
+      mb.cylinder(blvdX, 0.17, 26, 5.5, 5.8, 0.28, 22, '#e3b848'); // Yellow-painted roundabout curb (photo-3.jpg!)
+      mb.cylinder(blvdX, 0.42, 26, 5.1, 5.2, 0.18, 22, '#739e4f'); // Grassy mound
+      // 4 Iconic Tall Tiered Norfolk Island Pine Trees (ต้นสนฉัตรสูง 4 ต้น) on roundabout island (photo-2.jpg & photo-3.jpg!)
+      for (const [px, pz, sc] of [
+        [blvdX - 1.9, 25.0, 1.08],
+        [blvdX - 0.8, 23.0, 0.96],
+        [blvdX + 0.4, 24.4, 1.15],
+        [blvdX + 2.1, 25.6, 1.24]
+      ]) {
+        mb.cylinder(px, 0.50, pz, 0.12 * sc, 0.22 * sc, 3.2 * sc, 6, '#5c4330');
+        for (let t = 0; t < 6; t++) {
+          const r = (1.85 - t * 0.26) * sc;
+          const h = (2.15 - t * 0.14) * sc;
+          mb.cone(px, (3.0 + t * 1.48) * sc, pz, r, h, 7, t % 2 === 0 ? '#325a2e' : '#3e6e36');
+        }
       }
+      // White "สนับสนุนโดย ตังปักโคราช" sponsor signboard on 2 galvanized steel posts (South face of roundabout — photo-3.jpg!)
+      mb.cylinder(blvdX - 1.55, 0.50, 29.8, 0.045, 0.045, 2.35, 5, '#cbd5e1', 0.45);
+      mb.cylinder(blvdX + 0.15, 0.50, 29.8, 0.045, 0.045, 2.35, 5, '#cbd5e1', 0.45);
+      mb.box(blvdX - 0.70, 1.65, 29.8, 2.10, 1.08, 0.08, '#f8fafc', 0, 0.25);
+      // Circular yellow/white-and-red Thai Roundabout Traffic Sign right beside sponsor sign (photo-3.jpg!)
+      {
+        const sx = blvdX + 1.05, sz = 29.8, cy = 2.22, r = 0.42, segs = 14;
+        mb.cylinder(sx, 0.50, sz, 0.04, 0.04, 1.72, 5, '#cbd5e1', 0.45);
+        const wCol = hexToRgb('#f8fafc'), yCol = hexToRgb('#fef08a'), rCol = hexToRgb('#dc2626');
+        for (let i = 0; i < segs; i++) {
+          const a0 = (i / segs) * Math.PI * 2, a1 = ((i + 1) / segs) * Math.PI * 2;
+          const x0 = sx + Math.cos(a0) * r, y0 = cy + Math.sin(a0) * r;
+          const x1 = sx + Math.cos(a1) * r, y1 = cy + Math.sin(a1) * r;
+          mb.quad([x0, y0, sz + 0.03], [x1, y1, sz + 0.03], [x1, y1, sz - 0.03], [x0, y0, sz - 0.03], rCol, 0.35);
+          mb.tri([sx, cy, sz + 0.03], [x0, y0, sz + 0.03], [x1, y1, sz + 0.03], yCol, 0.3);
+          mb.tri([sx, cy, sz - 0.03], [x1, y1, sz - 0.03], [x0, y0, sz - 0.03], wCol, 0.3);
+        }
+      }
+      // Red-and-white "ห้ามจอดตลอดแนว" barrier + 2 orange traffic cones along West curb just North of roundabout (photo-2/3!)
+      mb.box(46.2, 0.16, 13.5, 0.10, 0.98, 1.65, '#dc2626', 0.15, 0.35);
+      mb.box(46.2, 0.48, 13.5, 0.13, 0.48, 1.05, '#f8fafc', 0.15);
+      mb.cone(46.2, 0.16, 8.8, 0.20, 0.62, 6, '#f97316', 0.25);
+      mb.cone(46.2, 0.16, 5.2, 0.20, 0.62, 6, '#f97316', 0.25);
 
       // --- 3.6 FRONTAGE CONCRETE DRIVEWAY & PERIMETER LOOP ---
       // Wide divided east-west concrete driveway across front (south) of main building
@@ -1193,43 +1223,60 @@
         // Side cheek curbs & white decorative ceramic flowerpots flanking bottom of staircase (1.JPG!)
         for (const sx of [-9.4, -1.8]) {
           mb.box(sx, 0.16, 18.1, 0.36, 0.55, 2.35, '#cfd6dc');
-          mb.cylinder(sx + (sx < -5 ? -0.45 : 0.45), 0.18, 18.95, 0.32, 0.22, 0.46, 8, '#f8fafc', 0.35);
-          mb.icoSphere(sx + (sx < -5 ? -0.45 : 0.45), 0.86, 18.95, 0.42, 0.45, 0.42, '#4f863b');
+          // Pair of round gray stone flowerpots with lush yellow-green upright plants flanking stairs (photo-4.jpg!)
+          const dirX = sx < -5 ? -1 : 1;
+          for (const off of [0.55, 1.32]) {
+            mb.cylinder(sx + dirX * off, 0.18, 18.95, 0.32, 0.24, 0.44, 8, '#9ca3af', 0.2);
+            mb.icoSphere(sx + dirX * off, 0.88, 18.95, 0.38, 0.56, 0.38, '#7ea33f');
+          }
         }
+        // Cute colorful Thai child statue standing at West cheek of stairs (photo-4.jpg & photo-5.jpg!)
+        mb.cylinder(-10.15, 0.18, 19.35, 0.18, 0.22, 0.14, 7, '#a16207');
+        mb.cylinder(-10.15, 0.32, 19.35, 0.18, 0.24, 0.46, 7, '#f43f5e'); // Pink/red dress
+        mb.icoSphere(-10.15, 0.96, 19.35, 0.21, 0.22, 0.21, '#fde68a');   // Head + hair ornament
+        mb.icoSphere(-10.15, 1.16, 19.35, 0.12, 0.10, 0.12, '#f97316');
       }
-      // Sloped green grass banks & stainless veranda safety railings in the bays left & right of the stairs (1.JPG & 2.JPG!)
+      // Sloped green grass banks, lush Dwarf Date Palms, pale white garden boulders & stainless veranda railings (photo-4/5/6!)
       for (const [bx0, bx1] of [[-14.6, -10.3], [-0.9, 3.3]]) {
         const bw = bx1 - bx0, bcx = (bx0 + bx1) * 0.5;
         mb.quad([bx0, 0.20, 18.95], [bx1, 0.20, 18.95], [bx1, 1.08, 17.05], [bx0, 1.08, 17.05], hexToRgb('#5f9148'), 0.0);
-        // Stainless-steel porch safety railing along the elevated veranda behind the shrubs
+        // Lush feathery Dwarf Date Palm (ต้นปาล์มประดับ) on each side of the stairs (photo-4/5/6!)
+        mb.cylinder(bcx, 0.55, 17.85, 0.16, 0.24, 1.45, 6, '#7c5c43');
+        for (let i = 0; i < 8; i++) {
+          const a = (i / 8) * Math.PI * 2 + 0.2;
+          mb.box(bcx + Math.cos(a) * 0.95, 1.98, 17.85 + Math.sin(a) * 0.95, 1.85, 0.12, 0.46, i % 2 === 0 ? '#4d7c3f' : '#5e9148', -a);
+        }
+        // Decorative pale-white garden boulders nestled in grass bank (photo-5/6!)
+        mb.icoSphere(bcx - 1.1, 0.46, 18.45, 0.42, 0.28, 0.36, '#f1f5f9', 0.15);
+        mb.icoSphere(bcx + 1.1, 0.42, 18.52, 0.36, 0.24, 0.32, '#e2e8f0', 0.15);
+        // Stainless-steel porch safety railing along the elevated veranda behind the palms
         mb.box(bcx, deckY + 0.84, 16.85, bw - 0.1, 0.05, 0.05, '#dce4ec', 0, 0.82);
         mb.box(bcx, deckY + 0.46, 16.85, bw - 0.1, 0.035, 0.035, '#cbd5e1', 0, 0.80);
         for (let px = bx0 + 0.2; px <= bx1 - 0.1; px += 1.2) {
           mb.cylinder(px, deckY, 16.85, 0.025, 0.025, 0.86, 5, '#cbd5e1', 0.80);
         }
       }
-      // Hospital Ambulance Van parked ON TOP of the elevated drop-off deck right above the 7-step stairs (2.JPG!)
-      {
-        const vx = -5.6, vy = deckY + 0.02, vz = 14.7;
-        mb.box(vx - 1.45, vy, vz - 0.88, 0.72, 0.58, 0.44, '#1e293b');
-        mb.box(vx + 1.45, vy, vz - 0.88, 0.72, 0.58, 0.44, '#1e293b');
-        mb.box(vx - 1.45, vy, vz + 0.88, 0.72, 0.58, 0.44, '#1e293b');
-        mb.box(vx + 1.45, vy, vz + 0.88, 0.72, 0.58, 0.44, '#1e293b');
-        mb.box(vx, vy + 0.34, vz, 4.9, 1.68, 1.98, '#f8fafc', 0, 0.45);
-        mb.box(vx, vy + 0.96, vz, 4.94, 0.22, 2.02, '#1d4ed8', 0, 0.42);
-        mb.box(vx + 2.02, vy + 1.15, vz, 0.46, 0.62, 1.78, '#334155', 0, 0.92);
-        mb.box(vx + 1.35, vy + 2.02, vz - 0.34, 0.30, 0.20, 0.60, '#ef4444', 0, 0.85);
-        mb.box(vx + 1.35, vy + 2.02, vz + 0.34, 0.30, 0.20, 0.60, '#2563eb', 0, 0.85);
-      }
-
-      // Elevated Ground-Floor Lobby Glass Doors + Translucent Glass-Block Vestibule Wall (sitting at y = deckY — 1.JPG & 2.JPG!)
+      // Elevated Ground-Floor Lobby Glass Doors + Cerulean-Blue Framed Donor Recognition Wall + Stretcher + 3 Spinal Backboards (photo-4.jpg!)
       addWindowRow(-6.4, deckY + 0.06, 12.54+dz, 15.6, 2.55, 'x', 1, 1.95, '#52626d');
-      mb.box(-4.2, deckY + 0.06, 12.56+dz, 4.6, 2.45, 0.14, '#c8dce0', 0, 0.78); // Frosted glass-block wall behind van (2.JPG!)
+      // Cerulean-blue architectural surround framing the translucent glass-block donor plaque wall
+      mb.box(-3.6, deckY + 0.02, 12.74+dz, 5.4, 2.68, 0.22, '#2d74a8', 0, 0.28);
+      mb.box(-3.6, deckY + 0.12, 12.82+dz, 4.7, 2.15, 0.14, '#c8dce0', 0, 0.78); // Glass-block donor grid
+      // Wheeled stainless-steel patient stretcher parked neatly in front of the donor wall (photo-4.jpg!)
+      mb.box(-2.5, deckY + 0.78, 13.65+dz, 1.85, 0.10, 0.65, '#cbd5e1', 0, 0.65);
+      mb.box(-2.5, deckY + 0.88, 13.65+dz, 1.75, 0.08, 0.58, '#475569', 0, 0.35);
+      for (const [lx, lz] of [[-0.72, -0.25], [0.72, -0.25], [-0.72, 0.25], [0.72, 0.25]]) {
+        mb.cylinder(-2.5 + lx, deckY + 0.04, 13.65 + dz + lz, 0.03, 0.03, 0.74, 4, '#94a3b8');
+      }
+      // 3 Upright Spinal Backboards (2 red-orange + 1 tan/beige) leaning neatly left of the blue donor wall (photo-4/5!)
+      mb.box(-8.15, deckY + 0.04, 12.68+dz, 0.44, 1.78, 0.09, '#c22d1e', 0, 0.25);
+      mb.box(-7.50, deckY + 0.04, 12.68+dz, 0.44, 1.78, 0.09, '#c22d1e', 0, 0.25);
+      mb.box(-6.85, deckY + 0.04, 12.68+dz, 0.44, 1.78, 0.09, '#d6b88e', 0, 0.25);
+
       addWindowRow( 20.02, 1.48+dy, -1.0+dz, 18.0, 1.85, 'z',  1, 1.8, '#d8e3e8');
       addWindowRow(-20.02, 1.48+dy, -1.0+dz, 18.0, 1.85, 'z', -1, 1.8, '#d8e3e8');
       addWindowRow(  0.0,  1.48+dy, -12.92+dz, 32.0, 1.85, 'x', -1, 2.0, '#d8e3e8');
 
-      // Front Porte-Cochère Drop-Off Canopy (4 fluted dark columns rising from ground past elevated deck to canopy — 1.JPG & 2.JPG!)
+      // Front Porte-Cochère Drop-Off Canopy (4 fluted dark columns rising from ground past elevated deck to canopy — photo-4/5/6!)
       for (const colX of [-15.2, -9.8, -1.4, 3.8]) {
         mb.box(colX, 0.12+dy, 18.4+dz, 1.08, 3.88, 1.08, C_COL_DARK);
         for (let by = 0.7; by < 3.6; by += 0.65) {
@@ -1246,14 +1293,19 @@
       mb.chamferBox(-5.7, 3.86+dy, 15.8+dz, 23.0, 1.56, 8.0, [0, 1.9, 1.9, 0], C_PARAPET, 0.14, {
         includeBottom: true, bottomHex: '#d2c0ab', ribs: true, capLip: true
       });
-      // Floor 1 -> 2 Cantilevered Wrap-Around Balcony Parapet + SW ER Sign Backing & Overhead Banner (IMG_7347!)
+      // 4 Small Canopy Sign Spotlights mounted along top front rim of porte-cochère fascia (photo-4.jpg!)
+      for (const sx of [-11.0, -7.2, -3.4, 0.4]) {
+        mb.cylinder(sx, 5.42+dy, 19.72+dz, 0.03, 0.03, 0.56, 4, '#64748b');
+        mb.box(sx, 5.96+dy, 19.86+dz, 0.34, 0.10, 0.24, '#cbd5e1', 0, 0.5);
+      }
+      // Floor 1 -> 2 Cantilevered Wrap-Around Balcony Parapet + SW ER Sign Backing & Overhead Banner (photo-4/5!)
       mb.balconyParapet(0, 4.18+dy, -0.2+dz, 43.4, 1.24, 28.8, [2.4, 2.4, 2.6, 2.4], C_PARAPET, {
         soffitHex: '#c6dad4', slabHex: '#dce8e5'
       });
-      // Backing panel for "อุบัติเหตุ-ฉุกเฉิน / EMERGENCY" sign on SW corner parapet (IMG_7347 center!)
+      // Backing panel for "อุบัติเหตุ-ฉุกเฉิน / EMERGENCY" sign on SW corner parapet (photo-5.jpg!)
       mb.box(-17.8, 4.22+dy, 14.24+dz, 3.05, 1.10, 0.10, '#f8fafc', 0, 0.20);
-      // Crimson overhead "อุบัติเหตุ-ฉุกเฉิน" hanging banner under West drop-off bay ceiling (IMG_7347 bottom-right!)
-      mb.box(-12.4, 3.15+dy, 14.8+dz, 3.6, 0.62, 0.14, '#b91c1c', 0, 0.30);
+      // Crimson overhead "งานอุบัติเหตุ / EMERGENCY" backlit hanging sign under West drop-off bay ceiling (photo-4/5!)
+      mb.box(-12.4, 3.18+dy, 15.6+dz, 3.9, 0.62, 0.16, '#b91c1c', 0, 0.30);
       // Ground-floor West exterior AC condensers & metallic utility conduit pipes along blue plinth (IMG_7347!)
       for (const az of [5.5, 8.2, 10.2]) {
         mb.box(-20.25, 0.95+dy, az+dz, 0.45, 0.62, 0.85, '#dce5ea', 0, 0.25);
@@ -2423,12 +2475,22 @@
         mb.box(fx - 0.2, 3.85, fz, fW + 0.6, 0.45, fL + 0.6, C_CHAR_ROOF, 0, 0.38, true);
         mb.box(fx - 12.52, 3.86, fz, 0.14, 0.24, fL + 0.6, '#f8fafc', 0, 0.2);
         mb.chamferBox(fx - 0.2, 4.30, fz, fW + 0.2, 1.15, fL + 0.2, [1.2, 1.2, 1.2, 1.2], C_CHAR, 0.35);
-        // Signature White Portal Frame standing proudly in front of West facade + Bold Vermilion Entrance Flanking Walls (IMG_7373!)
-        mb.box(fx - 12.15, 0.24, fz, 1.3, 7.25, 17.2, '#f8fafc', 0, 0.15);
-        mb.box(fx - 12.22, 0.24, fz - 6.6, 1.25, 3.65, 3.2, C_TERRA, 0, 0.22); // Left (North) vermilion-orange entrance panel
-        mb.box(fx - 12.22, 0.24, fz + 6.6, 1.25, 3.65, 3.2, C_TERRA, 0, 0.22); // Right (South) vermilion-orange entrance panel
-        mb.box(fx - 12.25, 0.24, fz, 1.2, 3.65, 10.2, '#1e2429'); // Open shaded main entry portal
-        mb.box(fx - 12.30, 3.85, fz, 1.1, 3.20, 15.8, '#2a3036', 0, 0.2); // Unobstructed dark sign panel
+        // Signature White Portal Frame with gently sloped crown + Inner White Doorway Portal + Vermilion Walls (photo-1.jpg!)
+        {
+          const px0 = fx - 12.80, px1 = fx - 11.50, zN = fz - 8.6, zS = fz + 8.6;
+          const yBot = 0.24, yN = 7.75, yS = 6.95; // Higher on North (-Z), sloping gently down to South (+Z)
+          const cW = hexToRgb('#f8fafc'), cWs = hexToRgb('#e2e8f0');
+          mb.quad([px0, yBot, zN], [px0, yBot, zS], [px0, yS, zS], [px0, yN, zN], cW, 0.15);   // West front face
+          mb.quad([px1, yBot, zS], [px1, yBot, zN], [px1, yN, zN], [px1, yS, zS], cW, 0.15);   // East rear face
+          mb.quad([px0, yBot, zN], [px1, yBot, zN], [px1, yN, zN], [px0, yN, zN], cWs, 0.15);  // North side
+          mb.quad([px1, yBot, zS], [px0, yBot, zS], [px0, yS, zS], [px1, yS, zS], cWs, 0.15);  // South side
+          mb.quad([px0, yN, zN],   [px0, yS, zS],   [px1, yS, zS], [px1, yN, zN], cW, 0.20);   // Sloped top roof
+        }
+        mb.box(fx - 12.22, 0.24, fz - 6.7, 1.25, 3.65, 3.1, C_TERRA, 0, 0.22); // Left (North) vermilion-orange entrance panel
+        mb.box(fx - 12.22, 0.24, fz + 6.7, 1.25, 3.65, 3.1, C_TERRA, 0, 0.22); // Right (South) vermilion-orange entrance panel
+        mb.box(fx - 12.26, 0.24, fz, 1.22, 3.82, 10.6, '#f8fafc', 0, 0.15);    // Crisp inner white doorway portal frame (photo-1.jpg!)
+        mb.box(fx - 12.30, 0.24, fz, 1.20, 3.32, 9.4,  '#1e2429');             // Open shaded main entry portal
+        mb.box(fx - 12.32, 3.92, fz, 1.10, 2.80, 15.8, '#2a3036', 0, 0.2);     // Dark corrugated signboard backing panel
       }
 
       // --- 3.12C NEW 7-STORY STAFF DORMITORY (อาคารพักเจ้าหน้าที่ 7 ชั้น — IMG_7369–IMG_7371!) ---
@@ -2725,9 +2787,27 @@
       ]) {
         addCar(40.8, cz, Math.PI/2 + (rand()-0.5)*0.08, col);
       }
-      // Sparse vehicles parked right along the front curb of ศูนย์อาหารรวมใจโชคชัย (leaving wide apron open — IMG_7372/7373!)
-      addCar(104.8, 57.6, Math.PI/2 + 0.08, '#1e293b'); // Dark pickup near left-center entrance
-      addCar(105.6, 76.8, -Math.PI/2 - 0.05, '#334155'); // Dark sedan near South wing curb
+      // Lively row of 7 vehicles + 2 motorcycles parked nose-in along the front curb of ศูนย์อาหารรวมใจโชคชัย (photo-1.jpg!)
+      for (const [cz, col] of [
+        [46.8, '#334155'], // Dark-gray pickup (North/left)
+        [50.4, '#cbd5e1'], // Silver pickup
+        [54.2, '#4d7c59'], // Forest-green SUV
+        [58.8, '#f8fafc'], // White pickup
+        [62.2, '#475569'], // Dark-gray pickup
+        [65.4, '#94a3b8'], // Silver-gray pickup
+        [68.4, '#e2e8f0'], // Silver pickup
+        [74.2, '#f8fafc']  // White hatchback (South/right)
+      ]) {
+        addCar(104.8, cz, Math.PI/2 + (rand()-0.5)*0.06, col);
+      }
+      addMoto(105.6, 56.5, Math.PI/2 + 0.12);
+      addMoto(105.6, 70.6, Math.PI/2 - 0.10);
+      // Row of parked cars along the East curb of the North boulevard past the roundabout (photo-3.jpg far-right!)
+      for (const [cz, col] of [
+        [4.0, '#f8fafc'], [-1.2, '#334155'], [-6.4, '#f1f5f9'], [-11.8, '#475569'], [-17.2, '#e2e8f0']
+      ]) {
+        addCar(63.4, cz, 0.03, col);
+      }
       // Parked staff cars under rearranged West Teal & Parallel Light-Cyan Carports (IMG_7355–IMG_7357!)
       // Carport W1 (attached South of White Office Bldg, cx=-40.5, cz=22.8) — dark sedans parked West/North (IMG_7355 left!)
       addCar(-36.2, 22.8, Math.PI/2 + 0.04, '#1e293b');
@@ -2973,11 +3053,11 @@
       },
       {
         id: 8, num: 8, label: 'วงเวียนหน้า รพ.',
-        pos: [56, 2.6, 26],
-        title: 'วงเวียนกระจายจราจรหน้าโรงพยาบาล',
-        desc: 'วงเวียนสวนหย่อมกลางถนนสายหลัก 4 เลน เชื่อมทางเข้าจาก ทล.24 ไปยังหน้าอาคารผู้ป่วยนอก อาคารผู้ป่วยใน 7 ชั้น ศูนย์อาหาร และอาคารพักเจ้าหน้าที่',
-        tags: ['วงเวียน', 'จุดกลับรถ'],
-        view: { target: [50, 2, 26], yaw: 0.42, pitch: 0.44, dist: 72 }
+        pos: [56, 11.2, 26],
+        title: 'วงเวียนหน้าโรงพยาบาล (ต้นสนฉัตร 4 ต้น & ป้ายตังปักโคราช)',
+        desc: 'วงเวียนขอบสีเหลืองกลางถนนสายหลัก 4 เลน ประดับต้นสนฉัตรสูงเด่น 4 ต้น พร้อมป้าย "สนับสนุนโดย ตังปักโคราช" และป้ายจราจรวงเวียน เชื่อมทางเข้าสู่ตึกผู้ป่วยนอก ตึกผู้ป่วยใน ศูนย์อาหาร และหอพักเจ้าหน้าที่',
+        tags: ['ต้นสนฉัตร 4 ต้น', 'ป้ายตังปักโคราช', 'วงเวียน'],
+        view: { target: [56, 3.8, 26], yaw: 0.26, pitch: 0.14, dist: 21 }
       },
       {
         id: 9, num: 9, label: 'ลานจอดรถหน้าโรงพยาบาล',
@@ -3484,7 +3564,128 @@
     const signCanopyTex = createSignTexture('อาคารผู้ป่วยนอก-อุบัติเหตุ', 1024, 160, 74, '#eef5f8', '#223846');
     const signTowerTex  = createSignTexture('โรงพยาบาล โชคชัย',          768,  140, 76, '#e6ecee', '#223846');
     const signIpdTex    = createSignTexture('อาคารผู้ป่วยใน 156 เตียง',    768,  140, 62, '#f07458', '#ffffff');
-    const signFoodTex   = createSignTexture('●   ศูนย์อาหารรวมใจโชคชัย   ●', 1024, 192, 66, '#2a3036', '#ffffff');
+    // Custom High-Res Food Court Signboard Texture with Left Heart-Logo Circle & Right Cutlery Circle (photo-1.jpg!)
+    const createFoodCourtSignTexture = () => {
+      const c = document.createElement('canvas');
+      c.width = 1024; c.height = 192;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#2a3036';
+      ctx.fillRect(0, 0, 1024, 192);
+      // Left white circular emblem with red & blue stylized heart logo
+      ctx.beginPath(); ctx.arc(98, 96, 56, 0, Math.PI * 2);
+      ctx.fillStyle = '#f8fafc'; ctx.fill();
+      ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 7;
+      ctx.beginPath();
+      ctx.moveTo(98, 118);
+      ctx.bezierCurveTo(64, 92, 68, 62, 98, 78);
+      ctx.bezierCurveTo(128, 62, 132, 92, 98, 118);
+      ctx.stroke();
+      ctx.fillStyle = '#2563eb';
+      ctx.beginPath(); ctx.arc(98, 88, 11, 0, Math.PI * 2); ctx.fill();
+      // Center bold white Thai lettering "ศูนย์อาหารรวมใจโชคชัย"
+      ctx.font = `900 64px 'Sukhumvit Set', 'Thonburi', 'Sarabun', sans-serif`;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = 'rgba(0,0,0,0.35)';
+      ctx.fillText('ศูนย์อาหารรวมใจโชคชัย', 520, 102);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText('ศูนย์อาหารรวมใจโชคชัย', 516, 98);
+      // Right white circular emblem with dark fork, knife & spoon silhouette
+      ctx.beginPath(); ctx.arc(932, 96, 46, 0, Math.PI * 2);
+      ctx.fillStyle = '#f8fafc'; ctx.fill();
+      ctx.fillStyle = '#2a3036';
+      ctx.fillRect(914, 68, 6, 54); ctx.fillRect(909, 68, 16, 18); // fork
+      ctx.fillRect(929, 68, 6, 54); ctx.beginPath(); ctx.arc(932, 78, 8, 0, Math.PI * 2); ctx.fill(); // spoon
+      ctx.fillRect(945, 68, 7, 54); // knife
+      const tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      return tex;
+    };
+
+    // Custom Roundabout Sponsor Sign Texture: "สนับสนุนโดย ตังปักโคราช" (photo-3.jpg!)
+    const createRoundaboutSponsorTexture = () => {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 256;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillRect(0, 0, 512, 256);
+      ctx.strokeStyle = '#3b4a9a'; ctx.lineWidth = 10;
+      ctx.strokeRect(10, 10, 492, 236);
+      // Decorative blue Thai corner triangles
+      ctx.fillStyle = '#3b4a9a';
+      for (const [x, y, dx, dy] of [[10,10,36,36],[502,10,-36,36],[10,246,36,-36],[502,246,-36,-36]]) {
+        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + dx, y); ctx.lineTo(x, y + dy); ctx.closePath(); ctx.fill();
+      }
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#1e293b';
+      ctx.font = `700 42px 'Sukhumvit Set', 'Thonburi', 'Sarabun', sans-serif`;
+      ctx.fillText('สนับสนุนโดย', 256, 78);
+      ctx.font = `900 72px 'Sukhumvit Set', 'Thonburi', 'Sarabun', sans-serif`;
+      ctx.fillText('ตังปักโคราช', 256, 166);
+      const tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      return tex;
+    };
+
+    // Custom Circular Roundabout Traffic Sign Texture (3 black circular arrows inside red-rimmed yellow/white circle — photo-3.jpg!)
+    const createRoundaboutTrafficTexture = () => {
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 256;
+      const ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, 256, 256);
+      ctx.beginPath(); ctx.arc(128, 128, 122, 0, Math.PI * 2); ctx.fillStyle = '#dc2626'; ctx.fill();
+      ctx.beginPath(); ctx.arc(128, 128, 102, 0, Math.PI * 2); ctx.fillStyle = '#fef9c3'; ctx.fill();
+      ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 16; ctx.lineCap = 'round';
+      for (let i = 0; i < 3; i++) {
+        const a0 = i * (Math.PI * 2 / 3) + 0.25, a1 = a0 + 1.15;
+        ctx.beginPath(); ctx.arc(128, 128, 56, a0, a1); ctx.stroke();
+        const ax = 128 + Math.cos(a1) * 56, ay = 128 + Math.sin(a1) * 56;
+        ctx.fillStyle = '#1e293b';
+        ctx.beginPath(); ctx.arc(ax, ay, 13, 0, Math.PI * 2); ctx.fill();
+      }
+      const tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      return tex;
+    };
+
+    // Custom Red Overhead "งานอุบัติเหตุ / EMERGENCY" Sign Texture with flanking down-arrows (photo-4.jpg!)
+    const createErOverheadSignTexture = () => {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 96;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#b91c1c'; ctx.fillRect(0, 0, 512, 96);
+      ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, 68, 96); ctx.fillRect(444, 0, 68, 96);
+      ctx.fillStyle = '#1e293b'; ctx.font = `900 54px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('↓', 34, 50); ctx.fillText('↓', 478, 50);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = `900 38px 'Sukhumvit Set', 'Thonburi', 'Sarabun', sans-serif`;
+      ctx.fillText('งานอุบัติเหตุฉุกเฉิน', 256, 36);
+      ctx.font = `800 22px 'Inter', sans-serif`;
+      ctx.fillText('EMERGENCY', 256, 74);
+      const tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      return tex;
+    };
+
+    const signFoodTex        = createFoodCourtSignTexture();
+    const signRoundSponsor   = createRoundaboutSponsorTexture();
+    const signRoundTraffic   = createRoundaboutTrafficTexture();
+    const signErOverheadTex  = createErOverheadSignTexture();
     const signPylonF    = createEntrancePylonTexture(false);
     const signPylonB    = createEntrancePylonTexture(true);
     const signBadge24   = createBadge24Texture();
@@ -3498,6 +3699,32 @@
         mesh: createTexturedQuadVAO(
           [-14.2, 4.10, 18.44], [2.8, 4.10, 18.44],
           [2.8,   5.38, 18.44], [-14.2, 5.38, 18.44],
+          [0, 0, 1]
+        )
+      },
+      // Overhead "งานอุบัติเหตุฉุกเฉิน / EMERGENCY" sign under OPD-ER left porte-cochère bay (photo-4.jpg!)
+      {
+        tex: signErOverheadTex,
+        mesh: createTexturedQuadVAO(
+          [-14.32, 3.30, 14.30], [-10.48, 3.30, 14.30],
+          [-10.48, 3.92, 14.30], [-14.32, 3.92, 14.30],
+          [0, 0, 1]
+        )
+      },
+      // Roundabout "สนับสนุนโดย ตังปักโคราช" sponsor sign & circular roundabout traffic sign (photo-3.jpg!)
+      {
+        tex: signRoundSponsor,
+        mesh: createTexturedQuadVAO(
+          [54.25, 1.66, 29.86], [56.35, 1.66, 29.86],
+          [56.35, 2.72, 29.86], [54.25, 2.72, 29.86],
+          [0, 0, 1]
+        )
+      },
+      {
+        tex: signRoundTraffic,
+        mesh: createTexturedQuadVAO(
+          [56.63, 1.80, 29.85], [57.47, 1.80, 29.85],
+          [57.47, 2.64, 29.85], [56.63, 2.64, 29.85],
           [0, 0, 1]
         )
       },
@@ -3549,8 +3776,8 @@
       {
         tex: signFoodTex,
         mesh: createTexturedQuadVAO(
-          [109.10, 4.05, 54.4], [109.10, 4.05, 69.6],
-          [109.10, 6.95, 69.6], [109.10, 6.95, 54.4],
+          [109.10, 4.02, 54.4], [109.10, 4.02, 69.6],
+          [109.10, 6.68, 69.6], [109.10, 6.68, 54.4],
           [-1, 0, 0]
         )
       },
