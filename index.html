@@ -2756,37 +2756,7 @@
       // Iconic lime-green/yellow hatchback near NE front of East carport (IMG_7359 center!)
       addCar(-8.1, 46.2, -Math.PI/2, '#84cc16');
 
-      // --- Open East sandy-gravel lot (NO roofs — IMG_7360!) ---
-      // Row 1 (front-most car row facing North-South, tight across East half + smaller West group)
-      for (const [cx, col] of [
-        [2.0,'#f8fafc'], [5.2,'#cbd5e1'], [8.4,'#f8fafc'], [11.6,'#e2e8f0'],
-        [14.8,'#475569'], [18.0,'#1e293b'],
-        [23.0,'#f8fafc'], [26.0,'#f1f5f9'], [29.0,'#94a3b8'], [32.0,'#1e293b'],
-        [35.0,'#f8fafc'], [38.0,'#475569'], [40.8,'#e2e8f0']
-      ]) {
-        addCar(cx, 47.0 + (rand()-0.5)*0.35, (rand()-0.5)*0.08, col);
-      }
-      // Row 2 (parallel E-W car row behind Row 1)
-      for (const [cx, col] of [
-        [7.0,'#f8fafc'], [10.4,'#1e293b'], [13.8,'#f8fafc'], [17.2,'#cbd5e1'],
-        [20.6,'#475569'], [24.0,'#f8fafc'], [27.4,'#f1f5f9'], [30.8,'#1e293b'],
-        [34.2,'#f8fafc'], [37.6,'#94a3b8']
-      ]) {
-        addCar(cx, 57.8 + (rand()-0.5)*0.45, (rand()-0.5)*0.08, col);
-      }
-      // Row 3 (sparser pickups/SUVs further South toward Highway 24 — IMG_7360 background!)
-      for (const [cx, cz, col] of [
-        [10.5, 69.5, '#f8fafc'], [18.0, 71.0, '#cbd5e1'], [25.5, 69.8, '#f1f5f9'],
-        [31.8, 72.0, '#1e293b'], [37.2, 70.2, '#475569'], [28.5, 81.0, '#f8fafc']
-      ]) {
-        addCar(cx, cz, (rand()-0.5)*0.12, col);
-      }
-      // Line of cars parked near the far East tree-lined boulevard edge (IMG_7360 left!)
-      for (const [cz, col] of [
-        [63.5, '#f8fafc'], [67.8, '#334155'], [72.2, '#e2e8f0'], [76.5, '#94a3b8'], [81.0, '#f8fafc']
-      ]) {
-        addCar(40.8, cz, Math.PI/2 + (rand()-0.5)*0.08, col);
-      }
+      // (Open East sandy-gravel front parking lot kept clear & uncluttered per user request)
       // Lively row of 7 vehicles + 2 motorcycles parked nose-in along the front curb of ศูนย์อาหารรวมใจโชคชัย (photo-1.jpg!)
       for (const [cz, col] of [
         [46.8, '#334155'], // Dark-gray pickup (North/left)
